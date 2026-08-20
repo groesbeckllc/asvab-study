@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASVAB Study Platform — Air Force Prep</title>
+<style>
+:root{
+  --navy:#0b2a5b; --navy2:#123a7a; --blue:#2563eb; --sky:#e8f0fe;
+  --gold:#eab308; --gold-d:#a16207;
+  --ink:#1e293b; --muted:#64748b; --line:#e2e8f0;
+  --bg:#f4f7fb; --card:#ffffff;
+  --green:#16803c; --green-bg:#e7f6ec; --red:#b91c1c; --red-bg:#fdecec;
+  --radius:14px;
+  --shadow:0 1px 3px rgba(15,23,42,.08),0 4px 14px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+
+/* Header */
+header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,#1d4ed8 100%);color:#fff;padding:22px 0 0}
+.brand{display:flex;align-items:center;gap:12px;padding-bottom:14px}
+.brand .star{width:42px;height:42px;flex:0 0 auto}
+.brand h1{font-size:1.35rem;letter-spacing:.3px}
+.brand p{font-size:.8rem;opacity:.85}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:transparent;border:none;color:#cbd5e1;font-size:.86rem;font-weight:600;padding:10px 14px;border-radius:10px 10px 0 0;white-space:nowrap}
+nav button.active{background:var(--bg);color:var(--navy)}
+nav button:not(.active):hover{color:#fff;background:rgba(255,255,255,.08)}
+
+main{padding:24px 0 60px}
+section.tab{display:none;animation:fade .25s ease}
+section.tab.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+.card h2{font-size:1.15rem;color:var(--navy);margin-bottom:10px}
+.card h3{font-size:1rem;color:var(--navy);margin:14px 0 6px}
+.card p{margin-bottom:10px}
+.card ul,.card ol{margin:0 0 10px 22px}
+.card li{margin-bottom:5px}
+.small{font-size:.82rem;color:var(--muted)}
+.pill{display:inline-block;background:var(--sky);color:var(--navy);font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-right:6px}
+.pill.gold{background:#fef9c3;color:var(--gold-d)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0 12px}
+th{background:var(--sky);color:var(--navy);text-align:left;padding:8px 10px;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}
+td{padding:8px 10px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+.tableScroll{overflow-x:auto}
+
+.btn{display:inline-block;background:var(--navy);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:.9rem;font-weight:600;transition:.15s}
+.btn:hover{background:var(--navy2)}
+.btn.gold{background:var(--gold);color:#3b2f04}
+.btn.gold:hover{background:#d4a707}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.ghost:hover{background:var(--sky)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:7px 13px;font-size:.82rem}
+
+/* Stat tiles */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.stat .n{font-size:1.5rem;font-weight:800;color:var(--navy)}
+.stat .l{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+
+/* Accordion (lessons) */
+.acc{border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
+.acc>button{width:100%;text-align:left;background:none;border:none;padding:14px 18px;font-size:.98rem;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+.acc>button .chev{transition:.2s;color:var(--muted)}
+.acc.open>button .chev{transform:rotate(90deg)}
+.acc .body{display:none;padding:0 18px 16px;font-size:.92rem}
+.acc.open .body{display:block}
+.acc .body h4{color:var(--navy);margin:12px 0 5px;font-size:.9rem}
+.acc .body ul{margin:0 0 8px 20px}
+.acc .body li{margin-bottom:4px}
+.formula{background:var(--sky);border-radius:8px;padding:8px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;margin:6px 0;color:var(--navy)}
+.tip{background:#fef9c3;border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:.88rem}
+
+/* Flashcards */
+.fcControls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.fcControls select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:.9rem;background:#fff;color:var(--ink)}
+.flash{perspective:1200px;max-width:560px;margin:0 auto 14px;cursor:pointer}
+.flashInner{position:relative;width:100%;min-height:230px;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .flashInner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;box-shadow:var(--shadow)}
+.face.front{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff}
+.face.front .term{font-size:1.45rem;font-weight:800}
+.face.back{background:var(--card);border:2px solid var(--navy);transform:rotateY(180deg);color:var(--ink);font-size:1rem}
+.face .cat{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;opacity:.75;margin-bottom:10px}
+.fcNav{display:flex;justify-content:center;gap:10px;align-items:center}
+.fcCount{font-size:.85rem;color:var(--muted);min-width:70px;text-align:center}
+
+/* Quiz */
+.qMeta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.qBar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.qBar>div{height:100%;background:linear-gradient(90deg,var(--blue),var(--navy));border-radius:99px;transition:width .3s}
+.qText{font-size:1.05rem;font-weight:600;margin-bottom:14px}
+.choice{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem;margin-bottom:9px;transition:.12s;color:var(--ink)}
+.choice:hover:not(:disabled){border-color:var(--blue);background:var(--sky)}
+.choice.correct{background:var(--green-bg);border-color:var(--green);font-weight:600}
+.choice.wrong{background:var(--red-bg);border-color:var(--red)}
+.choice:disabled{cursor:default}
+.exp{border-radius:10px;padding:12px 14px;margin:10px 0;font-size:.9rem;display:none}
+.exp.show{display:block}
+.exp.good{background:var(--green-bg);border-left:4px solid var(--green)}
+.exp.bad{background:var(--red-bg);border-left:4px solid var(--red)}
+.timer{font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy);background:var(--sky);padding:5px 12px;border-radius:8px}
+.timer.low{color:var(--red);background:var(--red-bg)}
+.pickGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.pick{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;text-align:left;transition:.15s;box-shadow:var(--shadow)}
+.pick:hover{border-color:var(--blue);transform:translateY(-2px)}
+.pick .t{font-weight:700;color:var(--navy);margin-bottom:3px}
+.pick .s{font-size:.78rem;color:var(--muted)}
+.pick .best{margin-top:8px;font-size:.78rem;font-weight:700}
+.scoreBig{font-size:2.6rem;font-weight:800;color:var(--navy);text-align:center}
+.center{text-align:center}
+.aoSvg{display:block;margin:0 auto 10px;max-width:100%}
+.choice svg{vertical-align:middle}
+
+/* Estimator */
+.estRow{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.estRow label{flex:1 1 220px;font-weight:600;font-size:.92rem}
+.estRow input[type=range]{flex:2 1 220px;accent-color:var(--navy)}
+.estRow .val{width:52px;text-align:right;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.gauge{text-align:center;padding:10px 0}
+.gauge .pct{font-size:3rem;font-weight:800;color:var(--navy)}
+.badge{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:700;font-size:.85rem}
+footer{background:var(--navy);color:#cbd5e1;font-size:.78rem;padding:18px 0;text-align:center}
+footer a{color:#fde68a}
+@media(max-width:600px){
+  .brand h1{font-size:1.1rem}
+  .card{padding:16px}
+  .qText{font-size:.98rem}
+}
+@media print{header nav,.btn,footer{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg class="star" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#eab308"/><circle cx="32" cy="32" r="25" fill="#0b2a5b"/><path d="M32 12l4.7 14.4h15.1l-12.2 8.9 4.6 14.4L32 40.8l-12.2 8.9 4.6-14.4-12.2-8.9h15.1z" fill="#fff"/></svg>
+      <div>
+        <h1>ASVAB Study Platform</h1>
+        <p>U.S. Air Force enlistment prep &middot; updated August 2026</p>
+      </div>
+    </div>
+    <nav id="nav">
+      <button data-tab="home" class="active">Home</button>
+      <button data-tab="guide">Test Guide</button>
+      <button data-tab="lessons">Lessons</button>
+      <button data-tab="flash">Flashcards</button>
+      <button data-tab="practice">Practice</button>
+      <button data-tab="timed">Timed AFQT Test</button>
+      <button data-tab="estimator">Score Estimator</button>
+      <button data-tab="plan">Study Plan</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<!-- ============ HOME ============ -->
+<section class="tab active" id="tab-home">
+  <div class="card" style="background:linear-gradient(135deg,#0b2a5b,#123a7a);color:#fff;border:none">
+    <h2 style="color:#fff">Aim High. ✈ Your path to the Air Force starts here.</h2>
+    <p style="margin-bottom:4px">This is your all-in-one ASVAB prep kit: lessons for every subtest, 200+ practice questions with full explanations, flashcards, timed testing, and a score estimator — all built around <strong>current 2026 Air Force requirements</strong>.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">31</div><div class="l">Min. AFQT — HS diploma</div></div>
+    <div class="stat"><div class="n">50</div><div class="l">Min. AFQT — GED</div></div>
+    <div class="stat"><div class="n">50+</div><div class="l">Competitive target score</div></div>
+    <div class="stat"><div class="n" id="statAnswered">0</div><div class="l">Questions answered</div></div>
+    <div class="stat"><div class="n" id="statAccuracy">–</div><div class="l">Your accuracy</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>What the ASVAB actually decides</h2>
+      <p>The ASVAB (Armed Services Vocational Aptitude Battery) does two things:</p>
+      <ul>
+        <li><strong>Gets you in the door.</strong> Four subtests — Arithmetic Reasoning, Math Knowledge, Word Knowledge, and Paragraph Comprehension — combine into your <strong>AFQT percentile (1–99)</strong>. The Air Force requires a minimum of <strong>31</strong> with a high school diploma (<strong>50</strong> with a GED).</li>
+        <li><strong>Decides which jobs you qualify for.</strong> The Air Force groups subtests into four <strong>MAGE composites</strong> — Mechanical, Administrative, General, Electronics. Higher composites = more career fields (AFSCs) open to you.</li>
+      </ul>
+      <div class="tip"><strong>Bottom line:</strong> 31 gets you eligible, but don't aim for the minimum. A 50+ AFQT and strong MAGE scores mean better job options, and some enlistment bonuses historically required 50+. Aim for the job you want, not the floor.</div>
+    </div>
+    <div class="card">
+      <h2>How to use this platform</h2>
+      <ol>
+        <li><strong>Read the Test Guide</strong> so you know exactly what you're walking into.</li>
+        <li><strong>Take one practice quiz per subject</strong> (Practice tab) to find your weak spots.</li>
+        <li><strong>Study the Lessons</strong> for your weakest areas first — AFQT subjects (math + verbal) are top priority.</li>
+        <li><strong>Drill Flashcards</strong> daily — vocabulary and math formulas are the highest-payoff memorization.</li>
+        <li><strong>Take the Timed AFQT Test</strong> weekly to build speed and track improvement.</li>
+        <li><strong>Follow the 6-Week Study Plan</strong> to stay on schedule.</li>
+      </ol>
+      <p class="small">⚠️ Progress stats reset when you close or refresh the page — so grab a notebook and log your quiz scores after each session. Watching them climb is half the motivation.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Fast facts (verified August 2026)</h2>
+    <div class="tableScroll"><table>
+      <tr><th>Question</th><th>Answer</th></tr>
+      <tr><td>Where do you take it?</td><td>Almost always the computer version (CAT-ASVAB) at a MEPS; some take it at a satellite MET site or via the ASVAB Career Exploration Program at school.</td></tr>
+      <tr><td>How long is it?</td><td>CAT-ASVAB: 135 questions, ~2.5 hours (up to ~3+ hrs if unscored "tryout" questions are added). Most finish early.</td></tr>
+      <tr><td>Calculator allowed?</td><td><strong>No.</strong> Scratch paper and pencil are provided. Practice all math without a calculator.</td></tr>
+      <tr><td>Can you skip / go back?</td><td>No — on the CAT-ASVAB each answer is final. The test adapts: answer correctly, questions get harder (and are worth more).</td></tr>
+      <tr><td>Penalty for guessing?</td><td>No penalty for wrong answers — <strong>never leave a question blank</strong>. But random-guessing many questions at the end of a section is penalized, so pace yourself.</td></tr>
+      <tr><td>How long are scores good?</td><td>2 years for enlistment.</td></tr>
+      <tr><td>Retakes?</td><td>Wait 1 month after first attempt, 1 month again, then 6 months between later attempts. Your most recent valid score is what counts.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ GUIDE ============ -->
+<section class="tab" id="tab-guide">
+  <div class="card">
+    <h2>CAT-ASVAB structure (the version you'll almost certainly take)</h2>
+    <div class="tableScroll"><table>
+      <tr><th>#</th><th>Subtest</th><th>Questions</th><th>Time</th><th>Counts toward</th></tr>
+      <tr><td>1</td><td>General Science (GS)</td><td>15</td><td>12 min</td><td>Electronics composite</td></tr>
+      <tr><td>2</td><td>Arithmetic Reasoning (AR)</td><td>15</td><td>55 min</td><td><strong>AFQT</strong> + M, G, E composites</td></tr>
+      <tr><td>3</td><td>Word Knowledge (WK)</td><td>15</td><td>9 min</td><td><strong>AFQT</strong> + M, A, G (via VE)</td></tr>
+      <tr><td>4</td><td>Paragraph Comprehension (PC)</td><td>10</td><td>27 min</td><td><strong>AFQT</strong> + M, A, G (via VE)</td></tr>
+      <tr><td>5</td><td>Mathematics Knowledge (MK)</td><td>15</td><td>31 min</td><td><strong>AFQT</strong> + A, E composites</td></tr>
+      <tr><td>6</td><td>Electronics Information (EI)</td><td>15</td><td>10 min</td><td>Electronics composite</td></tr>
+      <tr><td>7</td><td>Auto Information (AI)</td><td>10</td><td>7 min</td><td>Mechanical composite</td></tr>
+      <tr><td>8</td><td>Shop Information (SI)</td><td>10</td><td>6 min</td><td>Mechanical composite</td></tr>
+      <tr><td>9</td><td>Mechanical Comprehension (MC)</td><td>15</td><td>22 min</td><td>Mechanical composite</td></tr>
+      <tr><td>10</td><td>Assembling Objects (AO)</td><td>15</td><td>18 min</td><td>Not used by Air Force for MAGE</td></tr>
+    </table></div>
+    <p class="small">Total: 135 questions / ~154 minutes of test time. If the computer adds unscored "tryout" research questions to a few subtests, allowed time can rise to roughly 197 minutes. Word Knowledge at 9 minutes and EI at 10 minutes are the tightest — speed matters there.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Your AFQT score — the one that gets you in</h2>
+      <p>The AFQT combines four subtests:</p>
+      <div class="formula">AFQT = 2 × VE + AR + MK<br>where VE (Verbal Expression) = Word Knowledge + Paragraph Comprehension (scaled)</div>
+      <p>It's reported as a <strong>percentile from 1–99</strong> — a 60 means you scored better than 60% of a national reference sample of 18–23 year-olds. It is <em>not</em> a percent-correct.</p>
+      <div class="tableScroll"><table>
+        <tr><th>Category</th><th>Percentile</th><th>Meaning</th></tr>
+        <tr><td>I</td><td>93–99</td><td>Outstanding</td></tr>
+        <tr><td>II</td><td>65–92</td><td>Above average</td></tr>
+        <tr><td>IIIA</td><td>50–64</td><td>Average — unlocks most opportunities</td></tr>
+        <tr><td>IIIB</td><td>31–49</td><td>Meets Air Force minimum (diploma)</td></tr>
+        <tr><td>IV–V</td><td>1–30</td><td>Below Air Force minimum</td></tr>
+      </table></div>
+      <p class="small">Because verbal counts double (2×VE), Word Knowledge and Paragraph Comprehension are the biggest single lever on your AFQT.</p>
+    </div>
+    <div class="card">
+      <h2>MAGE composites — the ones that pick your job</h2>
+      <p>The Air Force converts your subtests into four composite percentiles (1–99):</p>
+      <div class="tableScroll"><table>
+        <tr><th>Composite</th><th>Built from</th><th>Sample career fields</th></tr>
+        <tr><td><strong>M</strong>echanical</td><td>AR + VE + MC + Auto/Shop</td><td>Aircraft maintenance, aerospace propulsion, munitions</td></tr>
+        <tr><td><strong>A</strong>dministrative</td><td>VE + MK</td><td>Personnel, logistics plans, admin</td></tr>
+        <tr><td><strong>G</strong>eneral</td><td>VE + AR</td><td>Cyber warfare, intelligence, air traffic control, medical, Security Forces, Pararescue</td></tr>
+        <tr><td><strong>E</strong>lectronics</td><td>AR + MK + EI + GS</td><td>Avionics, space systems, cyber transport, client systems</td></tr>
+      </table></div>
+      <p class="small">Example requirements (they change periodically — a recruiter has the current list): Air Traffic Control G55 · Cyber Warfare G64 · Intelligence Analyst G64 · Aircraft Maintenance M47 · Avionics E70 · Personnel A41. Notice AR and VE feed almost everything — another reason the AFQT subjects deserve most of your study time.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Test-day playbook</h2>
+    <ul>
+      <li><strong>The week before:</strong> take a full timed practice test, then only review weak areas. No cramming the last night — sleep is worth more points than 3 extra hours of study.</li>
+      <li><strong>Bring:</strong> valid photo ID. Leave your phone/calculator expectations at home — everything you need is provided.</li>
+      <li><strong>Pacing:</strong> the adaptive test rewards accuracy on early questions. Be careful up front, keep moving, and never leave anything blank. If time is running out, make your best eliminations and pick — but don't random-fill a long streak.</li>
+      <li><strong>Word problems:</strong> write it out on scratch paper. Most AR mistakes are setup mistakes, not arithmetic mistakes.</li>
+      <li><strong>Mindset:</strong> each subtest is a fresh start. Blow one? Shake it off — the next section doesn't know.</li>
+      <li><strong>Afterward:</strong> you'll get your scores quickly (often same day at MEPS). If you're short of a goal, you can retest after 30 days — but go in planning to only take it once.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ LESSONS ============ -->
+<section class="tab" id="tab-lessons">
+  <div class="card">
+    <h2>Study Lessons — every subtest, distilled</h2>
+    <p>Start with the four AFQT subjects (marked ★ — they decide whether you get in). Then hit the technical subjects to raise your MAGE composites and unlock more jobs.</p>
+  </div>
+  <div id="lessonList"></div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="tab" id="tab-flash">
+  <div class="card">
+    <h2>Flashcards</h2>
+    <p class="small">Tap a card to flip it. "Shuffle" reorders the deck. Do 20 a day minimum — vocabulary and formulas are pure memorization points.</p>
+    <div class="fcControls">
+      <select id="fcCat">
+        <option value="all">All categories</option>
+        <option value="vocab">Vocabulary (Word Knowledge)</option>
+        <option value="math">Math formulas &amp; rules</option>
+        <option value="science">General Science</option>
+        <option value="elec">Electronics</option>
+        <option value="mech">Mechanical &amp; Auto/Shop</option>
+      </select>
+      <button class="btn sm ghost" id="fcShuffle">🔀 Shuffle</button>
+    </div>
+    <div class="flash" id="flashCard">
+      <div class="flashInner">
+        <div class="face front"><div class="cat" id="fcCatLabel"></div><div class="term" id="fcFront"></div><div class="small" style="color:#cbd5e1;margin-top:14px">tap to flip</div></div>
+        <div class="face back"><div class="cat" id="fcCatLabel2" style="color:var(--muted)"></div><div id="fcBack"></div></div>
+      </div>
+    </div>
+    <div class="fcNav">
+      <button class="btn sm" id="fcPrev">← Prev</button>
+      <div class="fcCount" id="fcCount"></div>
+      <button class="btn sm" id="fcNext">Next →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section class="tab" id="tab-practice">
+  <div id="practiceHome">
+    <div class="card">
+      <h2>Practice by subject</h2>
+      <p class="small">10 questions per round, drawn from that subject's bank, with a full explanation after every answer. ★ = counts toward your AFQT.</p>
+    </div>
+    <div class="pickGrid" id="quizPicker"></div>
+  </div>
+  <div id="quizArea" style="display:none"></div>
+</section>
+
+<!-- ============ TIMED ============ -->
+<section class="tab" id="tab-timed">
+  <div id="timedHome">
+    <div class="card">
+      <h2>Timed AFQT Mini-Test</h2>
+      <p>20 questions from the four AFQT subjects — Arithmetic Reasoning, Math Knowledge, Word Knowledge, Paragraph Comprehension — under a <strong>16-minute clock</strong>. That's a realistic per-question pace for the real thing.</p>
+      <ul>
+        <li>No explanations until the end (just like test day).</li>
+        <li>You can't go back — every answer is final.</li>
+        <li>Unanswered questions when time expires count as wrong.</li>
+      </ul>
+      <p class="small">Take one of these each week and write down your score. Aim to see your percentage climb into the 80s before test day.</p>
+      <button class="btn gold" id="startTimed">▶ Start timed test</button>
+    </div>
+  </div>
+  <div id="timedArea" style="display:none"></div>
+</section>
+
+<!-- ============ ESTIMATOR ============ -->
+<section class="tab" id="tab-estimator">
+  <div class="card">
+    <h2>AFQT Score Estimator</h2>
+    <p class="small">Set each slider to the percentage you're getting correct on that subject's practice quizzes. This gives a <strong>rough</strong> AFQT percentile estimate — the real test is adaptive and normed against a national sample, so treat this as a directional gauge, not a promise.</p>
+    <div class="estRow"><label>Word Knowledge — % correct</label><input type="range" id="estWK" min="0" max="100" value="70"><span class="val" id="estWKv">70%</span></div>
+    <div class="estRow"><label>Paragraph Comprehension — % correct</label><input type="range" id="estPC" min="0" max="100" value="70"><span class="val" id="estPCv">70%</span></div>
+    <div class="estRow"><label>Arithmetic Reasoning — % correct</label><input type="range" id="estAR" min="0" max="100" value="70"><span class="val" id="estARv">70%</span></div>
+    <div class="estRow"><label>Mathematics Knowledge — % correct</label><input type="range" id="estMK" min="0" max="100" value="70"><span class="val" id="estMKv">70%</span></div>
+    <div class="gauge">
+      <div class="small" style="text-transform:uppercase;letter-spacing:1px">Estimated AFQT percentile</div>
+      <div class="pct" id="estOut">–</div>
+      <div id="estBadge"></div>
+      <p class="small" id="estMsg" style="max-width:520px;margin:10px auto 0"></p>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">How to read it</h3>
+    <ul>
+      <li><strong>Below 31:</strong> not eligible yet — focus everything on the lessons and flashcards for your weakest AFQT subject.</li>
+      <li><strong>31–49:</strong> eligible with a diploma, but job options are limited. Keep pushing.</li>
+      <li><strong>50–64:</strong> solid. Most doors open, and you clear the GED threshold too.</li>
+      <li><strong>65+:</strong> above average — competitive for selective career fields (pair it with strong MAGE composites).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="tab" id="tab-plan">
+  <div class="card">
+    <h2>6-Week Study Plan</h2>
+    <p>Built for ~1 hour a day, 5–6 days a week. If the test is closer than 6 weeks, compress by cutting Weeks 3–4 in half — never cut Week 6.</p>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Week 1 — Baseline &amp; verbal foundation</h3>
+    <ul>
+      <li>Day 1: Read the Test Guide. Take one practice quiz in each of the four ★ AFQT subjects. Write down all four scores — this is your baseline.</li>
+      <li>Days 2–3: Word Knowledge lesson + 20 vocab flashcards daily.</li>
+      <li>Days 4–5: Paragraph Comprehension lesson + one PC quiz daily.</li>
+      <li>Day 6: One WK quiz + one PC quiz. Log scores.</li>
+    </ul></div>
+  <div class="card"><h3 style="margin-top:0">Week 2 — Math foundation</h3>
+    <ul>
+      <li>Days 1–2: Arithmetic Reasoning lesson. Drill the word-problem setup method on paper, no calculator.</li>
+      <li>Days 3–4: Math Knowledge lesson + math-formula flashcards daily.</li>
+      <li>Day 5: One AR quiz + one MK quiz.</li>
+      <li>Day 6: First <strong>Timed AFQT Mini-Test</strong>. Log the score.</li>
+    </ul></div>
+  <div class="card"><h3 style="margin-top:0">Weeks 3–4 — Weakness attack + technical subjects</h3>
+    <ul>
+      <li>Alternate days: your two weakest AFQT subjects (re-read lesson, quiz, review every wrong answer's explanation).</li>
+      <li>2 days/week: General Science and Electronics lessons + quizzes (these drive the E composite).</li>
+      <li>1 day/week: Auto/Shop and Mechanical Comprehension lessons + quizzes (M composite).</li>
+      <li>End of each week: Timed AFQT Mini-Test. Log it.</li>
+    </ul></div>
+  <div class="card"><h3 style="margin-top:0">Week 5 — Volume and speed</h3>
+    <ul>
+      <li>Daily: 20 flashcards + two quizzes (rotate all subjects, weight toward weaknesses).</li>
+      <li>Practice math with a strict ~1 minute/question pace.</li>
+      <li>End of week: Timed Mini-Test — target 80%+.</li>
+    </ul></div>
+  <div class="card"><h3 style="margin-top:0">Week 6 — Taper and test</h3>
+    <ul>
+      <li>Days 1–3: light review of flashcards and your personal "missed questions" notes only.</li>
+      <li>Day 4: final Timed Mini-Test, then stop testing yourself.</li>
+      <li>Last 2 days: rest, hydrate, sleep 8+ hours. Confirm your ID and ride to MEPS.</li>
+    </ul>
+    <div class="tip"><strong>Recruiter tip:</strong> talk to your recruiter about the jobs you actually want <em>before</em> test day, so you know which MAGE composite matters most for you — then tell them your target scores. If your practice scores are beating your targets, book the test with confidence.</div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">Built with ❤ for a future Airman · Independent study aid — not affiliated with the U.S. Air Force or DoD · Score minimums &amp; job requirements verified Aug 2026 at airforce.com; always confirm current numbers with a recruiter.</div>
+</footer>
+<script>
+/* ================= LESSONS ================= */
+const LESSONS = [
+{id:'ar', star:true, title:'★ Arithmetic Reasoning (AR) — word problems', html:`
+<p><strong>What it tests:</strong> real-world math word problems — rates, percentages, ratios, money, distance. 15 questions, generous time (55 min): accuracy matters more than speed here, and AR feeds the AFQT plus the M, G, and E composites — it's the single most connected subtest.</p>
+<h4>The 4-step setup method (use it every time)</h4>
+<ul>
+<li><strong>1. Identify what's being asked</strong> — underline the actual question (total? per unit? difference? remaining?).</li>
+<li><strong>2. List the numbers with labels</strong> — "$12/hr", "3.5 hrs", not just "12" and "3.5".</li>
+<li><strong>3. Choose the operation from the words</strong> — "of" = multiply · "per/each" = divide or rate · "total/combined" = add · "difference/less than" = subtract.</li>
+<li><strong>4. Sanity-check the answer</strong> — is the size reasonable? A car doesn't travel 4 miles in 6 hours; a discount doesn't raise the price.</li>
+</ul>
+<h4>Must-know templates</h4>
+<div class="formula">Distance = Rate × Time &nbsp;(D = RT) — solve for any piece: R = D/T, T = D/R</div>
+<div class="formula">Percent change = (new − old) ÷ old × 100</div>
+<div class="formula">Part = Percent × Whole &nbsp;→ "15% of 80" = 0.15 × 80 = 12</div>
+<div class="formula">Ratio share: split $ in ratio a:b → each "part" = total ÷ (a+b)</div>
+<div class="formula">Work rate: together-time = (A × B) ÷ (A + B) for two workers taking A and B hours alone</div>
+<div class="formula">Average = sum ÷ count &nbsp;·&nbsp; sum = average × count (use this backwards!)</div>
+<h4>Percent shortcuts (no calculator!)</h4>
+<ul>
+<li>10% = move decimal left one place. 5% = half of that. 1% = two places.</li>
+<li>15% tip = 10% + half of 10%. &nbsp;·&nbsp; 25% = quarter. &nbsp;·&nbsp; 75% = three quarters.</li>
+<li>Successive discounts don't add: 20% off then 10% off = ×0.8×0.9 = 28% off, not 30%.</li>
+</ul>
+<div class="tip">Most AR errors are reading errors. Watch for "how much <em>more</em>", "how much is <em>left</em>", and per-person vs. total. Slow down 5 seconds on the question sentence — it buys the whole problem.</div>`},
+
+{id:'mk', star:true, title:'★ Mathematics Knowledge (MK) — algebra & geometry', html:`
+<p><strong>What it tests:</strong> straight textbook math — algebra, geometry, exponents, fractions. 15 questions / 31 min. No word-problem decoding; just execute cleanly. Feeds AFQT plus the A and E composites.</p>
+<h4>Fractions</h4>
+<ul>
+<li>Add/subtract: common denominator first. Multiply: straight across. Divide: flip the second and multiply.</li>
+<li>Compare fractions fast: cross-multiply (3/7 vs 4/9 → 27 vs 28 → 4/9 is bigger).</li>
+</ul>
+<h4>Exponents & roots</h4>
+<div class="formula">xᵃ · xᵇ = xᵃ⁺ᵇ &nbsp;·&nbsp; xᵃ ÷ xᵇ = xᵃ⁻ᵇ &nbsp;·&nbsp; (xᵃ)ᵇ = xᵃᵇ &nbsp;·&nbsp; x⁰ = 1 &nbsp;·&nbsp; x⁻ᵃ = 1/xᵃ</div>
+<ul><li>Memorize squares to 15² = 225 and cubes to 5³ = 125. √ of a product splits: √50 = √25·√2 = 5√2.</li></ul>
+<h4>Algebra</h4>
+<ul>
+<li>Solve equations: whatever you do to one side, do to the other. Isolate the variable step by step.</li>
+<li>FOIL: (x+2)(x−3) = x² − x − 6. Factoring is FOIL in reverse — find two numbers that multiply to c and add to b.</li>
+<li>Inequalities work like equations, but <strong>flip the sign when multiplying/dividing by a negative</strong>.</li>
+</ul>
+<h4>Geometry essentials</h4>
+<div class="formula">Rectangle: A = lw, P = 2(l+w) · Triangle: A = ½bh, angles sum to 180° · Circle: A = πr², C = 2πr (π ≈ 3.14)</div>
+<div class="formula">Pythagorean theorem: a² + b² = c² — know the 3-4-5 and 5-12-13 triangles on sight</div>
+<div class="formula">Volume: box = lwh · cylinder = πr²h</div>
+<ul>
+<li>Straight line = 180°. Vertical angles are equal. A right angle = 90°.</li>
+<li>Order of operations: PEMDAS — parentheses, exponents, multiply/divide (left→right), add/subtract (left→right).</li>
+</ul>
+<div class="tip">MK rewards memorized formulas. Drill the math flashcards until every formula above is instant — that alone is worth several questions.</div>`},
+
+{id:'wk', star:true, title:'★ Word Knowledge (WK) — vocabulary', html:`
+<p><strong>What it tests:</strong> synonyms — "X most nearly means…" — and words in context. 15 questions in just <strong>9 minutes</strong>, so this is a speed section. Verbal counts <em>double</em> in the AFQT (2×VE), making vocab the highest-payoff memorization on the whole test.</p>
+<h4>When you know the word</h4>
+<ul><li>Answer in your head <em>before</em> reading the choices, then find the match. Don't let tempting wrong answers plant doubt.</li></ul>
+<h4>When you don't know the word</h4>
+<ul>
+<li><strong>Break it down:</strong> prefix + root + suffix. "Benevolent" = bene (good) + vol (wish) → kindly.</li>
+<li><strong>Think of where you've heard it:</strong> song lyrics, movie lines, phrases ("a candid photo" → candid = honest/unposed).</li>
+<li><strong>Positive or negative?</strong> Often you can feel a word's charge even if you can't define it — eliminate choices with the wrong charge.</li>
+<li><strong>Eliminate and commit.</strong> Two eliminations turn a 25% guess into 50%. Never leave it blank.</li>
+</ul>
+<h4>Power prefixes & roots (memorize these)</h4>
+<ul>
+<li><strong>bene</strong>=good · <strong>mal</strong>=bad · <strong>ambi</strong>=both · <strong>anti</strong>=against · <strong>circum</strong>=around · <strong>trans</strong>=across</li>
+<li><strong>dict</strong>=say · <strong>ject</strong>=throw · <strong>port</strong>=carry · <strong>spec/vis</strong>=see · <strong>aud</strong>=hear · <strong>cred</strong>=believe</li>
+<li><strong>chron</strong>=time · <strong>bio</strong>=life · <strong>geo</strong>=earth · <strong>hydro</strong>=water · <strong>therm</strong>=heat</li>
+<li><strong>-ous/-ful</strong>=full of · <strong>-less</strong>=without · <strong>-ology</strong>=study of · <strong>pre</strong>=before · <strong>post</strong>=after</li>
+</ul>
+<div class="tip">Daily habit: 20 vocab flashcards + write any unknown word you encounter (anywhere) in a notebook with a 3-word definition. Vocab grows by exposure, not cramming — start day one.</div>`},
+
+{id:'pc', star:true, title:'★ Paragraph Comprehension (PC) — reading', html:`
+<p><strong>What it tests:</strong> short passages followed by questions on the main idea, details, inferences, or the author's purpose. Only 10 questions with a generous 27 minutes — the one section where you should <em>slow down</em>. Every question is worth a lot.</p>
+<h4>The method</h4>
+<ul>
+<li><strong>Read the question first</strong>, then the passage — you'll know what to hunt for.</li>
+<li><strong>Answer from the passage only.</strong> The test punishes outside knowledge. If the passage says the sky is green, the sky is green.</li>
+<li><strong>Main idea:</strong> usually the first or last sentence; ask "what's the one thing the author wants me to walk away with?"</li>
+<li><strong>Detail questions:</strong> go back and point to the exact line. If you can't point to it, it's not the answer.</li>
+<li><strong>Inference questions:</strong> the answer isn't stated, but must be <em>directly supported</em> — the smallest logical step wins. Avoid dramatic choices with words like "always", "never", "all", "none".</li>
+<li><strong>Vocabulary-in-context:</strong> re-read the sentence with each choice substituted in.</li>
+</ul>
+<h4>Trap answers to recognize</h4>
+<ul>
+<li><strong>Too extreme</strong> — overstates what the passage said.</li>
+<li><strong>True but irrelevant</strong> — a fact from the passage that doesn't answer <em>this</em> question.</li>
+<li><strong>Outside knowledge</strong> — true in real life, not in the passage.</li>
+<li><strong>Half right</strong> — starts correct, ends wrong. Read every choice to the end.</li>
+</ul>
+<div class="tip">Free daily practice: read one news article and force a one-sentence summary of it from memory. Two weeks of that noticeably sharpens main-idea instincts.</div>`},
+
+{id:'gs', star:false, title:'General Science (GS)', html:`
+<p><strong>What it tests:</strong> high-school life science, earth/space science, physics and chemistry basics. 15 questions / 12 min. Drives the Electronics (E) composite.</p>
+<h4>Life science hits</h4>
+<ul>
+<li>Cell parts: nucleus = control center · mitochondria = powerhouse (makes ATP) · chloroplasts = photosynthesis (plants only).</li>
+<li>Photosynthesis: CO₂ + water + light → glucose + oxygen. Respiration runs it the other direction.</li>
+<li>Blood: red cells carry oxygen (hemoglobin) · white cells fight infection · platelets clot. Arteries leave the heart, veins return.</li>
+<li>Digestion begins in the mouth (saliva/amylase); most nutrient absorption happens in the small intestine.</li>
+<li>Genetics: DNA holds genes; dominant traits (capital letter) mask recessive ones.</li>
+</ul>
+<h4>Earth & space hits</h4>
+<ul>
+<li>Atmosphere layers (ground up): troposphere (weather) → stratosphere (ozone) → mesosphere → thermosphere.</li>
+<li>Rock types: igneous (cooled magma) · sedimentary (layers/pressure, holds fossils) · metamorphic (heat + pressure changed it).</li>
+<li>Moon phases come from the Moon's orbit; tides come mainly from the Moon's gravity. Earth's tilt causes seasons — not distance from the Sun.</li>
+<li>Order of planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.</li>
+</ul>
+<h4>Physical science hits</h4>
+<ul>
+<li>States of matter & changes: melt, freeze, evaporate, condense, sublimate (solid→gas).</li>
+<li>Atom: protons (+) and neutrons in the nucleus, electrons (−) orbiting. Atomic number = protons.</li>
+<li>pH: 7 neutral · below 7 acid · above 7 base (alkaline).</li>
+<li>Speed of light &gt; speed of sound (that's why lightning beats thunder). Sound needs a medium; light doesn't.</li>
+<li>Water: freezes 32°F / 0°C · boils 212°F / 100°C. Density = mass ÷ volume; less-dense floats.</li>
+</ul>
+<div class="tip">GS is wide but shallow — the flashcards cover the highest-frequency facts. Don't try to relearn all of high school; drill the classics above.</div>`},
+
+{id:'ei', star:false, title:'Electronics Information (EI)', html:`
+<p><strong>What it tests:</strong> electrical basics — circuits, components, Ohm's law, wiring. 15 questions in a fast 10 minutes. Big driver of the E composite (avionics, cyber, space systems jobs).</p>
+<h4>The core quantities</h4>
+<ul>
+<li><strong>Voltage (V, volts)</strong> = electrical pressure · <strong>Current (I, amps)</strong> = flow of electrons · <strong>Resistance (R, ohms Ω)</strong> = opposition to flow · <strong>Power (P, watts)</strong> = work rate.</li>
+</ul>
+<div class="formula">Ohm's law: V = I × R &nbsp;(so I = V/R and R = V/I)</div>
+<div class="formula">Power: P = V × I &nbsp;(also P = I²R)</div>
+<h4>Circuits</h4>
+<ul>
+<li><strong>Series:</strong> one path — same current everywhere; resistances add; one bulb burns out, all go dark.</li>
+<li><strong>Parallel:</strong> multiple paths — same voltage across each branch; total resistance <em>drops</em>; one branch fails, others keep working (house wiring is parallel).</li>
+</ul>
+<h4>Components & materials</h4>
+<ul>
+<li>Resistor limits current · capacitor stores charge · inductor (coil) stores energy in a magnetic field · diode = one-way valve · transistor amplifies or switches · transformer steps AC voltage up/down · fuse/breaker opens the circuit on overload · ground gives fault current a safe path.</li>
+<li>Conductors: copper, silver, gold, aluminum. Insulators: rubber, glass, plastic, dry wood.</li>
+<li>AC alternates direction (wall outlets, ~120 V / 60 Hz in the US); DC flows one way (batteries).</li>
+</ul>
+<h4>Wiring color code (US)</h4>
+<ul><li>Black/red = hot · white = neutral · green or bare = ground.</li></ul>
+<div class="tip">Ohm's law + series vs. parallel + component jobs = the majority of EI questions. Nail those three clusters first.</div>`},
+
+{id:'as', star:false, title:'Auto & Shop Information (AI + SI)', html:`
+<p><strong>What it tests:</strong> two short subtests (10 questions each) on vehicle systems and shop tools/materials. They feed the Mechanical (M) composite.</p>
+<h4>Auto — the four-stroke engine</h4>
+<ul>
+<li><strong>Intake</strong> (air/fuel in) → <strong>Compression</strong> (squeeze) → <strong>Power</strong> (spark ignites mix) → <strong>Exhaust</strong> (burned gases out). "Suck, squeeze, bang, blow."</li>
+<li>Spark plugs ignite the mix (gasoline engines; diesels use compression heat instead).</li>
+</ul>
+<h4>Auto systems — who does what</h4>
+<ul>
+<li>Battery starts the car; the <strong>alternator</strong> recharges it while running.</li>
+<li>Radiator + coolant + water pump + thermostat = cooling system. Overheating? Think low coolant, bad thermostat, failed water pump.</li>
+<li>Oil lubricates; the oil pump circulates it; low oil pressure destroys engines.</li>
+<li>Brakes: pads squeeze a rotor (disc) or shoes press a drum. Squealing = worn pads.</li>
+<li>Suspension: shocks/struts smooth the ride. Transmission sends engine power to the wheels (drive-shaft/axles).</li>
+<li>Catalytic converter cleans exhaust; muffler quiets it.</li>
+</ul>
+<h4>Shop — match the tool to the job</h4>
+<ul>
+<li><strong>Cutting:</strong> hacksaw = metal · crosscut saw = across wood grain · rip saw = with the grain · chisel = shaping wood/metal.</li>
+<li><strong>Turning:</strong> screwdrivers (flathead/Phillips) · wrenches for bolts/nuts (box, open-end, socket, torque wrench applies a measured twist) · Allen (hex) key for hex sockets.</li>
+<li><strong>Gripping:</strong> pliers (needle-nose, slip-joint) · vise holds work · clamps hold glue-ups.</li>
+<li><strong>Measuring:</strong> level (horizontal) · plumb bob (vertical) · square (right angles) · caliper/micrometer (precision) · tape measure.</li>
+<li><strong>Drilling & smoothing:</strong> drill bits make holes · file/rasp/sandpaper smooth · plane shaves wood thin.</li>
+<li><strong>Fastening:</strong> nails (hammer) · screws (hold better, removable) · bolts + nuts (strongest, removable) · rivets (permanent, thin metal) · welding/soldering join metal with heat (solder = low-temp filler for electronics/pipes).</li>
+</ul>
+<div class="tip">Most questions are "which tool would you use to ___?" — think about what the tool's shape is for. If you've never held them, watch a 10-minute basic hand-tools video; seeing them once is enough.</div>`},
+
+{id:'mc', star:false, title:'Mechanical Comprehension (MC)', html:`
+<p><strong>What it tests:</strong> physics of machines — levers, pulleys, gears, force, pressure. 15 questions / 22 min. Key for the M composite (aircraft maintenance jobs).</p>
+<h4>Simple machines — all trade force for distance</h4>
+<ul>
+<li><strong>Lever:</strong> longer arm on your side = less force needed. Force × distance is equal on both sides of the fulcrum.</li>
+<li><strong>Pulley:</strong> count the rope segments supporting the load — 4 segments = ¼ the force (but you pull 4× the rope).</li>
+<li><strong>Inclined plane / ramp:</strong> longer ramp = less force. Wedge and screw are ramps in disguise.</li>
+<li><strong>Gears:</strong> meshed gears turn opposite directions. Small gear driving a big gear = more torque, less speed (and vice versa). Gear with more teeth turns slower.</li>
+<li><strong>Wheel & axle:</strong> big steering wheel turns a small shaft — force multiplier.</li>
+</ul>
+<div class="formula">Mechanical advantage = load ÷ effort = effort-distance ÷ load-distance</div>
+<div class="formula">Work = force × distance · machines never reduce work, only the force needed</div>
+<h4>Forces & motion</h4>
+<ul>
+<li>Newton: objects keep doing what they're doing unless a force acts (inertia) · F = ma · every action has an equal-opposite reaction.</li>
+<li>Friction opposes motion; lubrication reduces it. Gravity accelerates everything equally (air resistance aside).</li>
+<li>Center of gravity: lower + wider base = more stable.</li>
+</ul>
+<h4>Pressure & fluids</h4>
+<div class="formula">Pressure = force ÷ area — same force on a smaller area = more pressure (why knives cut)</div>
+<ul>
+<li>Hydraulics: pressure is equal throughout a fluid — small piston pushed far moves a big piston with big force (car lifts, brakes).</li>
+<li>Water pressure rises with depth. Heat flows hot → cold. Metal expands when heated.</li>
+</ul>
+<div class="tip">Picture it moving. For gear/pulley questions, sketch arrows on scratch paper — direction errors are the #1 point-loser here.</div>`},
+
+{id:'ao', star:false, title:'Assembling Objects (AO)', html:`
+<p><strong>What it tests:</strong> spatial reasoning — 15 questions / 18 min in two flavors: (1) <strong>connectors:</strong> which drawing shows the shapes joined at the marked points, and (2) <strong>jigsaw:</strong> which drawing shows the pieces fitted together. The Air Force doesn't use AO in MAGE composites, so treat it as low-priority — but don't blow it off; a complete, solid score sheet never hurts.</p>
+<h4>Connector problems</h4>
+<ul>
+<li>Track the labeled points (A, B). Find where each dot sits <em>on its own shape</em> — corner? midpoint? inside? — then check the answer keeps the dots in those same spots.</li>
+<li>Shapes may rotate but <strong>never mirror-flip</strong>. Any answer requiring a flipped shape is wrong.</li>
+</ul>
+<h4>Jigsaw problems</h4>
+<ul>
+<li>Count the pieces first — the answer must use every piece exactly once, no extras.</li>
+<li>Match the most distinctive piece (weirdest angle or curve) against each answer to eliminate fast.</li>
+<li>Check sizes: a long skinny piece can't become a short fat one.</li>
+</ul>
+<div class="tip">This skill trains fast: tangram apps and jigsaw puzzles are literally test prep. Ten minutes a few evenings is plenty.</div>`}
+];
+</script>
+<script>
+/* ================= QUESTION BANKS ================= */
+const QUESTIONS = {};
+
+QUESTIONS.ar = [
+{q:"A car travels 240 miles in 4 hours. What is its average speed?",c:["55 mph","60 mph","65 mph","70 mph"],a:1,exp:"Rate = Distance ÷ Time = 240 ÷ 4 = 60 mph."},
+{q:"A $40 shirt is on sale for 25% off. What is the sale price?",c:["$28","$30","$32","$35"],a:1,exp:"25% of $40 = $10 off, so $40 − $10 = $30. (Shortcut: 25% = ¼.)"},
+{q:"Sarah earns $12 per hour. How much does she earn for working 7.5 hours?",c:["$84","$88","$90","$96"],a:2,exp:"12 × 7.5 = 12 × 7 + 12 × 0.5 = 84 + 6 = $90."},
+{q:"A recipe uses 3 cups of flour to make 24 cookies. How much flour is needed for 36 cookies?",c:["4 cups","4.5 cups","5 cups","5.5 cups"],a:1,exp:"36 is 1.5 × 24, so scale the flour by 1.5: 3 × 1.5 = 4.5 cups."},
+{q:"A class of 30 students has a boy-to-girl ratio of 3:2. How many boys are in the class?",c:["12","15","18","20"],a:2,exp:"3 + 2 = 5 parts. Each part = 30 ÷ 5 = 6 students. Boys = 3 × 6 = 18."},
+{q:"An airman runs 1.5 miles in 12 minutes. What is her pace per mile?",c:["7 minutes","7.5 minutes","8 minutes","9 minutes"],a:2,exp:"12 ÷ 1.5 = 8 minutes per mile."},
+{q:"Marcus has $500 saved and deposits $75 each week. In how many weeks will he have $1,250?",c:["8","9","10","12"],a:2,exp:"He needs $1,250 − $500 = $750 more. 750 ÷ 75 = 10 weeks."},
+{q:"A car's tank holds 18 gallons and the car gets 28 miles per gallon. How far can it travel on a full tank?",c:["468 miles","486 miles","504 miles","522 miles"],a:2,exp:"18 × 28 = 18 × 30 − 18 × 2 = 540 − 36 = 504 miles."},
+{q:"Three workers can paint a fence in 12 hours. How long would 4 workers take, working at the same rate?",c:["8 hours","9 hours","10 hours","16 hours"],a:1,exp:"Total job = 3 × 12 = 36 worker-hours. With 4 workers: 36 ÷ 4 = 9 hours."},
+{q:"A $600 phone is discounted 15%, and then a $25 coupon is applied. What is the final price?",c:["$460","$485","$495","$510"],a:1,exp:"15% of 600 = $90, so $600 − $90 = $510. Then $510 − $25 = $485."},
+{q:"What is the average of 84, 90, and 78?",c:["82","84","86","88"],a:1,exp:"84 + 90 + 78 = 252. 252 ÷ 3 = 84."},
+{q:"A bus leaves at 9:40 AM and the trip takes 2 hours 45 minutes. When does it arrive?",c:["12:05 PM","12:15 PM","12:25 PM","12:35 PM"],a:2,exp:"9:40 + 2 hrs = 11:40. Add 45 min: 11:40 + 20 = 12:00, plus 25 more = 12:25 PM."},
+{q:"What is a 20% tip on a $45 restaurant bill?",c:["$7","$8","$9","$10"],a:2,exp:"10% of $45 = $4.50; double it for 20% = $9."},
+{q:"A rectangular yard is 30 ft long and 20 ft wide. Fencing costs $4 per foot. What does it cost to fence the whole yard?",c:["$200","$240","$400","$2,400"],a:2,exp:"Perimeter = 2(30 + 20) = 100 ft. Cost = 100 × $4 = $400. (Trap: area 600 sq ft isn't what fencing measures.)"},
+{q:"Two planes leave the same airport flying in opposite directions, one at 450 mph and one at 500 mph. How far apart are they after 3 hours?",c:["1,350 miles","1,500 miles","2,700 miles","2,850 miles"],a:3,exp:"They separate at 450 + 500 = 950 mph. 950 × 3 = 2,850 miles."},
+{q:"How much simple interest does $2,000 earn in 3 years at 5% per year?",c:["$100","$150","$300","$600"],a:2,exp:"Interest per year = 2,000 × 0.05 = $100. Over 3 years: $300."},
+{q:"Jade scored 85, 92, and 88 on three tests. What must she score on the fourth test to average exactly 90?",c:["92","93","94","95"],a:3,exp:"An average of 90 over 4 tests needs a total of 360. She has 85 + 92 + 88 = 265, so she needs 360 − 265 = 95."},
+{q:"A store buys a jacket for $60 and marks it up 40%. What is the selling price?",c:["$78","$84","$96","$100"],a:1,exp:"40% of 60 = $24. Selling price = 60 + 24 = $84."},
+{q:"A 5-lb bag of rice costs $6.25 and an 8-lb bag costs $9.60. Which is the better buy?",c:["The 5-lb bag","The 8-lb bag","They cost the same per pound","Cannot be determined"],a:1,exp:"5-lb: 6.25 ÷ 5 = $1.25/lb. 8-lb: 9.60 ÷ 8 = $1.20/lb. The 8-lb bag is cheaper per pound."},
+{q:"A squadron has 144 airmen. One third are on leave, and one fourth of the remainder are on duty. How many airmen are neither on leave nor on duty?",c:["48","60","72","96"],a:2,exp:"On leave: 144 ÷ 3 = 48, leaving 96. On duty: 96 ÷ 4 = 24. Neither: 96 − 24 = 72."},
+{q:"Gas costs $3.20 per gallon. How many gallons can you buy with $48?",c:["12","14","15","16"],a:2,exp:"48 ÷ 3.20 = 480 ÷ 32 = 15 gallons."},
+{q:"A shift starts at 1430 and ends at 2200 (military time). How long is the shift?",c:["6.5 hours","7 hours","7.5 hours","8 hours"],a:2,exp:"1430 = 2:30 PM, 2200 = 10:00 PM. From 2:30 to 10:00 is 7 hours 30 minutes."}
+];
+
+QUESTIONS.mk = [
+{q:"Solve for x: 3x + 7 = 22",c:["3","5","7","9"],a:1,exp:"Subtract 7 from both sides: 3x = 15. Divide by 3: x = 5."},
+{q:"What is 2³ + 3²?",c:["13","15","17","19"],a:2,exp:"2³ = 8 and 3² = 9. 8 + 9 = 17."},
+{q:"What is the area of a circle with radius 6? (Use π ≈ 3.14)",c:["18.84","37.68","113.04","226.08"],a:2,exp:"A = πr² = 3.14 × 36 ≈ 113.04. (Trap: 37.68 is the circumference.)"},
+{q:"What is 2/3 + 1/4?",c:["3/7","3/12","11/12","5/6"],a:2,exp:"Common denominator 12: 8/12 + 3/12 = 11/12. (Never add tops and bottoms straight across.)"},
+{q:"Expand: (x + 3)(x − 2)",c:["x² + x − 6","x² − x − 6","x² + 5x − 6","x² + x + 6"],a:0,exp:"FOIL: x² − 2x + 3x − 6 = x² + x − 6."},
+{q:"What is √144 + √25?",c:["13","15","17","19"],a:2,exp:"√144 = 12 and √25 = 5. 12 + 5 = 17."},
+{q:"Solve for x: 2(x − 4) = 10",c:["3","7","9","14"],a:2,exp:"Divide both sides by 2: x − 4 = 5, so x = 9."},
+{q:"What is the slope of the line through (2, 3) and (6, 11)?",c:["1/2","2","4","8"],a:1,exp:"Slope = rise ÷ run = (11 − 3) ÷ (6 − 2) = 8 ÷ 4 = 2."},
+{q:"Two angles of a triangle measure 65° and 48°. What is the third angle?",c:["57°","62°","67°","77°"],a:2,exp:"Angles of a triangle sum to 180°. 180 − 65 − 48 = 67°."},
+{q:"A right triangle has legs of 9 and 12. What is the hypotenuse?",c:["13","14","15","21"],a:2,exp:"a² + b² = c²: 81 + 144 = 225, and √225 = 15. (This is a 3-4-5 triangle scaled by 3.)"},
+{q:"Express 0.375 as a fraction in lowest terms.",c:["3/8","3/7","5/8","3/5"],a:0,exp:"0.375 = 375/1000 = 3/8."},
+{q:"Solve the inequality: −3x > 12",c:["x > −4","x < −4","x > 4","x < 4"],a:1,exp:"Divide by −3 and FLIP the inequality sign: x < −4."},
+{q:"What is the volume of a cylinder with radius 3 and height 10? (π ≈ 3.14)",c:["94.2","188.4","282.6","565.2"],a:2,exp:"V = πr²h = 3.14 × 9 × 10 = 282.6."},
+{q:"Solve for x: x/5 = 15/25",c:["3","5","10","12"],a:0,exp:"15/25 reduces to 3/5, so x/5 = 3/5 means x = 3. (Or cross-multiply: 25x = 75.)"},
+{q:"What is 3⁴?",c:["12","27","64","81"],a:3,exp:"3⁴ = 3 × 3 × 3 × 3 = 81. (Trap: 12 is 3 × 4.)"},
+{q:"Simplify: 6x²y ÷ 2xy",c:["3x","3xy","4x","3x²"],a:0,exp:"6 ÷ 2 = 3; x² ÷ x = x; y ÷ y = 1. Result: 3x."},
+{q:"A square has an area of 49 square inches. What is its perimeter?",c:["14 in","21 in","28 in","49 in"],a:2,exp:"Side = √49 = 7. Perimeter = 4 × 7 = 28 inches."},
+{q:"What is the median of 3, 7, 9, 15, 20?",c:["7","9","10.8","15"],a:1,exp:"The median is the middle value of an ordered list — here the 3rd of 5 values: 9. (10.8 is the mean.)"},
+{q:"Factor: x² − 9",c:["(x − 3)(x − 3)","(x + 3)(x − 3)","(x + 9)(x − 1)","(x + 3)(x + 3)"],a:1,exp:"Difference of squares: a² − b² = (a + b)(a − b), so x² − 9 = (x + 3)(x − 3)."},
+{q:"What is 15% of 240?",c:["24","30","36","48"],a:2,exp:"10% = 24 and 5% = 12, so 15% = 24 + 12 = 36."},
+{q:"An angle measures 35°. What is the measure of its supplement?",c:["55°","65°","135°","145°"],a:3,exp:"Supplementary angles sum to 180°: 180 − 35 = 145°. (Complementary would be 90 − 35 = 55°.)"},
+{q:"If 2x + y = 10 and y = 4, what is x?",c:["2","3","4","6"],a:1,exp:"Substitute: 2x + 4 = 10 → 2x = 6 → x = 3."}
+];
+</script>
+<script>
+QUESTIONS.wk = [
+{q:"Abate most nearly means:",c:["increase","lessen","argue","begin"],a:1,exp:"To abate is to lessen or die down — 'the storm abated.'"},
+{q:"Candid most nearly means:",c:["secretive","honest","sweet","hidden"],a:1,exp:"Candid means frank and honest — a 'candid photo' is unposed and true to life."},
+{q:"Diligent most nearly means:",c:["lazy","hardworking","intelligent","slow"],a:1,exp:"Diligent means showing steady, careful effort — a diligent student keeps at it."},
+{q:"Feasible most nearly means:",c:["impossible","expensive","possible","required"],a:2,exp:"Feasible means capable of being done — a feasible plan is workable."},
+{q:"Hostile most nearly means:",c:["friendly","unfriendly","nervous","foreign"],a:1,exp:"Hostile means antagonistic or unfriendly — think 'hostile territory.'"},
+{q:"Obsolete most nearly means:",c:["outdated","brand new","broken","rare"],a:0,exp:"Obsolete means no longer in use or out of date — like a floppy disk."},
+{q:"Prudent most nearly means:",c:["reckless","proud","wise and careful","wealthy"],a:2,exp:"Prudent means showing good judgment and caution — a prudent choice."},
+{q:"Robust most nearly means:",c:["fragile","strong","loud","quick"],a:1,exp:"Robust means strong and sturdy — a robust engine or a robust economy."},
+{q:"Scarce most nearly means:",c:["frightening","plentiful","in short supply","cheap"],a:2,exp:"Scarce means hard to find or insufficient — 'water was scarce in the desert.' (Don't confuse with 'scary.')"},
+{q:"Tedious most nearly means:",c:["boring","exciting","difficult","short"],a:0,exp:"Tedious means tiresomely long and dull — tedious paperwork."},
+{q:"Verify most nearly means:",c:["deny","confirm","question","record"],a:1,exp:"To verify is to check that something is true — verify your identity."},
+{q:"Ambiguous most nearly means:",c:["clear","unclear","ambitious","large"],a:1,exp:"Ambiguous means open to more than one interpretation — 'ambi' = both."},
+{q:"Concur most nearly means:",c:["disagree","agree","conquer","compete"],a:1,exp:"To concur is to agree — 'I concur with your assessment.'"},
+{q:"Deter most nearly means:",c:["encourage","discourage","decide","delay forever"],a:1,exp:"To deter is to discourage someone from acting — a lock deters theft."},
+{q:"Exhilarating most nearly means:",c:["exhausting","thrilling","terrifying","confusing"],a:1,exp:"Exhilarating means making you feel very happy and energized — an exhilarating flight."},
+{q:"Frugal most nearly means:",c:["wasteful","thrifty","fruitful","poor"],a:1,exp:"Frugal means careful with money — a frugal shopper hunts for deals."},
+{q:"Imminent most nearly means:",c:["famous","about to happen","enormous","unlikely"],a:1,exp:"Imminent means happening very soon — 'departure is imminent.' (Don't confuse with 'eminent' = famous.)"},
+{q:"Meticulous most nearly means:",c:["careless","very careful","fast","suspicious"],a:1,exp:"Meticulous means extremely attentive to detail — a meticulous mechanic checks everything."},
+{q:"Novice most nearly means:",c:["expert","beginner","author","idea"],a:1,exp:"A novice is someone new to a skill — 'nov' = new."},
+{q:"Reluctant most nearly means:",c:["eager","unwilling","repeated","relaxed"],a:1,exp:"Reluctant means hesitant or unwilling — reluctant to volunteer."},
+{q:"Tangible most nearly means:",c:["imaginary","touchable and real","tangled","valuable"],a:1,exp:"Tangible means able to be touched or clearly real — tangible results."},
+{q:"Undermine most nearly means:",c:["support","weaken","dig up","understand"],a:1,exp:"To undermine is to weaken from below or in secret — undermining someone's authority."},
+{q:"Vigilant most nearly means:",c:["sleepy","watchful","violent","strong"],a:1,exp:"Vigilant means alert and watchful for danger — a vigilant sentry."},
+{q:"Adverse most nearly means:",c:["favorable","unfavorable","opposite","advertised"],a:1,exp:"Adverse means harmful or unfavorable — adverse weather conditions. (Don't confuse with 'averse' = opposed to.)"}
+];
+
+QUESTIONS.pc = [
+{q:"PASSAGE: The flight line operates around the clock, but maintenance crews do their most critical inspections between midnight and 4 a.m., when fewer aircraft are scheduled to fly. This window lets technicians take equipment offline without disrupting missions.\n\nAccording to the passage, why do crews inspect during the early morning hours?",c:["Technicians prefer night shifts","Fewer aircraft are scheduled, so equipment can be taken offline","Inspections are illegal during the day","The weather is cooler at night"],a:1,exp:"The passage states the reason directly: fewer scheduled flights means equipment can go offline without disrupting missions. The other choices are never stated."},
+{q:"PASSAGE: Although wind turbines produce clean energy, they are not without drawbacks. They can endanger birds, generate noise, and alter landscapes. Still, many experts argue that these costs are small compared with the pollution avoided.\n\nThe main idea of the passage is that:",c:["Wind turbines should be banned","Wind turbines kill too many birds","Wind power has drawbacks, but many consider its benefits greater","Wind power is the only clean energy source"],a:2,exp:"The passage weighs drawbacks against benefits and lands on 'costs are small compared with the pollution avoided.' Choices A, B, and D are too extreme or unsupported."},
+{q:"PASSAGE: Recruits often assume physical fitness is the hardest part of basic training. In surveys, however, most graduates say the greater challenge was mental: managing stress, staying disciplined, and adapting to constant change.\n\nIt can be inferred that graduates believe success in basic training depends largely on:",c:["athletic ability","mental toughness","prior military knowledge","luck"],a:1,exp:"Graduates called the mental side 'the greater challenge,' so mental toughness is the supported inference."},
+{q:"PASSAGE: The new scheduling software reduced overtime hours by 18 percent in its first quarter. Managers credit its ability to forecast busy periods and assign staff accordingly.\n\nThe word 'forecast' as used in the passage most nearly means:",c:["prevent","predict","record","broadcast"],a:1,exp:"Substitute the choices into the sentence: the software 'predicts' busy periods and staffs for them."},
+{q:"PASSAGE: Dehydration degrades performance faster than hunger. A person can function for days with little food, but even mild dehydration slows reaction time and clouds judgment within hours.\n\nWhich statement does the passage best support?",c:["Food is unnecessary for performance","Thirst is easier to ignore than hunger","Mild dehydration affects the body more quickly than hunger","Drinking water improves judgment permanently"],a:2,exp:"The passage contrasts 'days' without food against 'hours' for dehydration effects — a direct comparison of speed. The other choices overreach."},
+{q:"PASSAGE: The base library will close for renovations on March 1 and reopen June 15. During the closure, patrons may return books to the drop box at the commissary, and digital checkouts will remain available through the library's app.\n\nWhile the library is closed, patrons can:",c:["check out print books at the commissary","use digital checkouts through the app","visit the library on weekends only","renew books by phone only"],a:1,exp:"The passage lists exactly two options: the return drop box and digital checkouts via the app. Only choice B matches."},
+{q:"PASSAGE: Early aviators navigated by landmarks, following rivers and rail lines from town to town. Night flying changed everything: with the ground invisible, pilots needed instruments, radio beacons, and eventually radar to find their way.\n\nThe author's main purpose is to:",c:["explain how night flying drove new navigation methods","argue that night flying is dangerous","describe the invention of radar","compare rivers and rail lines"],a:0,exp:"The passage's pivot — 'Night flying changed everything' — introduces why instruments and beacons became necessary. That cause-and-effect is the purpose."},
+{q:"PASSAGE: A checklist seems almost insultingly simple, yet studies in operating rooms and cockpits show the same result: when professionals use checklists, error rates fall sharply. Memory, it turns out, is least reliable under pressure — exactly when accuracy matters most.\n\nThe author implies that checklists work because they:",c:["replace the need for training","compensate for memory failing under pressure","are required by law","make work take longer"],a:1,exp:"The last sentence supplies the logic: memory fails under pressure, so an external list catches what memory drops."},
+{q:"PASSAGE: The desert tortoise spends up to 95 percent of its life underground, emerging mainly after rainfall to drink and forage. Its burrows also shelter dozens of other species, from owls to snakes, making the tortoise critical to the desert ecosystem.\n\nThe desert tortoise is described as critical to its ecosystem because:",c:["it eats harmful insects","its burrows shelter many other species","it spreads plant seeds","it predicts rainfall"],a:1,exp:"Stated directly: its burrows 'shelter dozens of other species,' which is what makes it critical. The other claims never appear."},
+{q:"PASSAGE: Contrary to popular belief, lightning frequently strikes the same place twice. Tall, isolated structures like radio towers may be hit dozens of times a year, which is why they are fitted with grounding systems.\n\nWhich of the following best states the main idea?",c:["Lightning never strikes twice","Radio towers attract no lightning","Lightning often strikes the same spot repeatedly, so tall structures are grounded","Grounding systems cause lightning strikes"],a:2,exp:"The passage corrects a myth and gives the consequence (grounding systems). Choice C captures both halves."},
+{q:"PASSAGE: The quartermaster reviewed the supply request and rejected it, noting that the unit had drawn identical items only two weeks earlier. 'Until the previous issue is accounted for,' she wrote, 'no further requests will be approved.'\n\nWhat must the unit do to get new supplies?",c:["Wait two weeks","Submit the request to a different office","Account for the supplies it already received","Reduce the size of its request"],a:2,exp:"Her condition is explicit: account for the previous issue first. The other choices are not mentioned."},
+{q:"PASSAGE: Sleep researchers find that losing even one hour a night for a week produces the same performance decline as staying awake for 24 hours straight. Worse, sleep-deprived people consistently rate their own performance as normal.\n\nThe most troubling finding, according to the passage, is that sleep-deprived people:",c:["sleep too much on weekends","don't realize their performance has declined","perform better under pressure","recover within one night"],a:1,exp:"The word 'Worse' flags the second finding as the more troubling one: people can't detect their own impairment."}
+];
+</script>
+<script>
+QUESTIONS.gs = [
+{q:"Which cell structure is known as the 'powerhouse of the cell'?",c:["Nucleus","Mitochondria","Ribosome","Cell wall"],a:1,exp:"Mitochondria produce ATP, the cell's energy currency. The nucleus is the control center."},
+{q:"Photosynthesis produces glucose and which gas?",c:["Carbon dioxide","Nitrogen","Oxygen","Hydrogen"],a:2,exp:"Plants take in CO₂ and water, use sunlight, and release oxygen."},
+{q:"At what temperature does water boil at sea level?",c:["100°F","112°C","212°F","232°F"],a:2,exp:"Water boils at 212°F (100°C) and freezes at 32°F (0°C)."},
+{q:"Which blood cells carry oxygen throughout the body?",c:["White blood cells","Red blood cells","Platelets","Plasma cells"],a:1,exp:"Red blood cells carry oxygen using hemoglobin. White cells fight infection; platelets clot."},
+{q:"An element's atomic number equals its number of:",c:["Neutrons","Electrons and neutrons","Protons","Energy levels"],a:2,exp:"Atomic number = protons in the nucleus. That number defines the element."},
+{q:"A solution with a pH of 3 is:",c:["Neutral","A base","An acid","A salt"],a:2,exp:"pH below 7 = acid, 7 = neutral, above 7 = base. pH 3 is strongly acidic (like vinegar)."},
+{q:"Nearly all weather occurs in which layer of the atmosphere?",c:["Stratosphere","Troposphere","Mesosphere","Thermosphere"],a:1,exp:"The troposphere is the lowest layer, where clouds and weather live. The ozone layer sits in the stratosphere."},
+{q:"Rock formed from cooled magma or lava is called:",c:["Sedimentary","Metamorphic","Igneous","Fossilized"],a:2,exp:"Igneous = cooled from molten rock. Sedimentary = compressed layers (holds fossils). Metamorphic = changed by heat and pressure."},
+{q:"You see lightning before you hear thunder because:",c:["Light travels faster than sound","Sound travels faster than light","Thunder happens after lightning","Your eyes react faster than your ears"],a:0,exp:"Light travels about 186,000 miles per second; sound only about 1,100 feet per second in air."},
+{q:"Earth's seasons are caused by:",c:["Earth's distance from the Sun changing","The tilt of Earth's axis","The Moon's gravity","Solar flares"],a:1,exp:"The 23.5° axial tilt changes how directly sunlight hits each hemisphere through the year. Distance is not the cause."},
+{q:"The basic unit of all living things is the:",c:["Atom","Organ","Cell","Tissue"],a:2,exp:"The cell is the smallest unit of life. Cells → tissues → organs → organ systems."},
+{q:"Which vessels carry blood back toward the heart?",c:["Arteries","Veins","Capillaries","Ventricles"],a:1,exp:"Veins return blood to the heart; arteries carry it away. (A for artery, A for away.)"},
+{q:"An object floats in water when its density is:",c:["Greater than water's","Equal to its volume","Less than water's","Zero"],a:2,exp:"Less-dense objects float. Density = mass ÷ volume; water's is 1 g/cm³."},
+{q:"When a gas changes directly into a liquid, the process is called:",c:["Evaporation","Sublimation","Condensation","Melting"],a:2,exp:"Condensation is gas → liquid (like dew on grass). Evaporation is the reverse; sublimation is solid → gas."},
+{q:"Which is the largest planet in the solar system?",c:["Saturn","Neptune","Earth","Jupiter"],a:3,exp:"Jupiter is the largest. Planet order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune."},
+{q:"An animal that eats only plants is called a:",c:["Carnivore","Omnivore","Herbivore","Predator"],a:2,exp:"Herbivores eat plants, carnivores eat meat, omnivores eat both."},
+{q:"Most nutrients from food are absorbed in the:",c:["Stomach","Large intestine","Small intestine","Esophagus"],a:2,exp:"The small intestine's huge surface area (villi) does most nutrient absorption. The large intestine mainly absorbs water."},
+{q:"Ocean tides are caused primarily by:",c:["Wind","The Moon's gravitational pull","Earth's rotation alone","Underwater earthquakes"],a:1,exp:"The Moon's gravity pulls ocean water into bulges; the Sun contributes a smaller effect."}
+];
+
+QUESTIONS.ei = [
+{q:"Using Ohm's law, what voltage pushes 2 amps through a 6-ohm resistor?",c:["3 volts","8 volts","12 volts","24 volts"],a:2,exp:"V = I × R = 2 × 6 = 12 volts."},
+{q:"Electrical resistance is measured in:",c:["Amps","Volts","Watts","Ohms"],a:3,exp:"Ohms (Ω) measure resistance. Amps = current, volts = voltage, watts = power."},
+{q:"In a parallel circuit, which value is the same across every branch?",c:["Current","Voltage","Resistance","Power"],a:1,exp:"Parallel branches all see the same voltage; current divides among them. In series, current is the same everywhere."},
+{q:"Adding more resistors in series makes total resistance:",c:["Decrease","Increase","Stay the same","Drop to zero"],a:1,exp:"Series resistances simply add: R_total = R1 + R2 + ... In parallel, total resistance decreases."},
+{q:"Which component allows current to flow in only one direction?",c:["Resistor","Capacitor","Diode","Transformer"],a:2,exp:"A diode is a one-way valve for current — that's why diodes convert AC to DC in rectifiers."},
+{q:"Which component stores electrical charge?",c:["Capacitor","Diode","Fuse","Switch"],a:0,exp:"A capacitor stores charge between two plates and releases it quickly — camera flashes use them."},
+{q:"A transformer is used to:",c:["Convert AC to DC","Step AC voltage up or down","Store energy","Limit current"],a:1,exp:"Transformers raise or lower AC voltage using magnetic induction between coils. They don't work on steady DC."},
+{q:"The purpose of a fuse is to:",c:["Boost voltage","Open the circuit when current is too high","Store backup power","Reduce static"],a:1,exp:"A fuse melts (and a breaker trips) on overload, opening the circuit to prevent overheating and fire."},
+{q:"Which material is the best electrical conductor?",c:["Rubber","Glass","Copper","Dry wood"],a:2,exp:"Copper is an excellent, affordable conductor — standard for wiring. The others are insulators."},
+{q:"Household outlets in the United States supply approximately:",c:["12 volts DC","120 volts AC","240 volts DC","600 volts AC"],a:1,exp:"US wall outlets provide about 120 V AC at 60 Hz. Batteries supply DC."},
+{q:"In US house wiring, the ground wire is usually:",c:["Black","White","Red","Green or bare copper"],a:3,exp:"Green or bare = ground, white = neutral, black/red = hot."},
+{q:"A battery supplies which type of current?",c:["Alternating current","Direct current","Static current","Induced current"],a:1,exp:"Batteries produce DC — current flowing one direction. AC reverses direction many times per second."},
+{q:"Electrical power is measured in:",c:["Ohms","Volts","Watts","Hertz"],a:2,exp:"Watts measure power: P = V × I. Hertz measures frequency."},
+{q:"The main job of a resistor is to:",c:["Amplify signals","Limit current flow","Store charge","Change AC to DC"],a:1,exp:"Resistors oppose current flow, controlling how much current reaches other components."},
+{q:"A transistor is commonly used to:",c:["Amplify or switch signals","Store large charges","Step up voltage","Protect against lightning"],a:0,exp:"Transistors amplify signals or act as tiny electronic switches — the building block of all modern electronics."},
+{q:"AC power in the United States alternates at a frequency of:",c:["50 Hz","60 Hz","110 Hz","120 Hz"],a:1,exp:"US grid power is 60 Hz (Europe uses 50 Hz)."},
+{q:"If voltage stays the same and resistance increases, current will:",c:["Increase","Decrease","Stay the same","Reverse direction"],a:1,exp:"I = V ÷ R — with V fixed, a bigger R means less current."},
+{q:"Which device converts mechanical energy into electrical energy?",c:["Motor","Generator","Capacitor","Rectifier"],a:1,exp:"A generator spins a coil in a magnetic field to make electricity. A motor is the reverse — electrical to mechanical."}
+];
+
+QUESTIONS.as = [
+{q:"What is the correct order of the four-stroke engine cycle?",c:["Power, intake, exhaust, compression","Intake, compression, power, exhaust","Compression, intake, power, exhaust","Intake, power, compression, exhaust"],a:1,exp:"Intake → compression → power → exhaust. Memory hook: 'suck, squeeze, bang, blow.'"},
+{q:"In a gasoline engine, what ignites the air-fuel mixture?",c:["The alternator","The spark plug","The fuel pump","Compression alone"],a:1,exp:"Spark plugs ignite the mix in gas engines. Diesels have no spark plugs — they ignite fuel with compression heat."},
+{q:"Which component recharges the battery while the engine runs?",c:["The starter","The alternator","The distributor","The radiator"],a:1,exp:"The alternator generates electricity from engine rotation, recharging the battery and powering electronics."},
+{q:"The radiator's job is to:",c:["Filter the oil","Cool the engine coolant","Muffle exhaust noise","Charge the battery"],a:1,exp:"Hot coolant flows through the radiator, where airflow carries heat away. Low coolant or a stuck thermostat causes overheating."},
+{q:"Which saw is designed to cut metal?",c:["Rip saw","Crosscut saw","Hacksaw","Coping saw"],a:2,exp:"A hacksaw's fine-toothed, replaceable blade cuts metal. Rip and crosscut saws are for wood."},
+{q:"Which tool tightens a bolt to a precise, measured tightness?",c:["Pipe wrench","Torque wrench","Monkey wrench","Allen key"],a:1,exp:"A torque wrench clicks or reads out at a set torque — critical for engine and aircraft work."},
+{q:"A plumb bob is used to establish:",c:["A level horizontal line","A true vertical line","A right angle","Depth of a hole"],a:1,exp:"A plumb bob is a weight on a string — gravity makes the string perfectly vertical. A level checks horizontal."},
+{q:"Which fastener makes a permanent joint in sheet metal?",c:["Wood screw","Bolt and nut","Rivet","Thumbtack"],a:2,exp:"Rivets are deformed in place and can't be unscrewed — aircraft skins are riveted."},
+{q:"A rip saw is designed to cut:",c:["Against the wood grain","With (along) the wood grain","Metal pipe","Ceramic tile"],a:1,exp:"Rip saws cut along the grain; crosscut saws cut across it."},
+{q:"Which screwdriver fits a screw with a cross-shaped (+) head?",c:["Flathead","Phillips","Torx","Hex"],a:1,exp:"Phillips = cross/plus shape. Flathead = single slot. Torx = star. Hex/Allen = hexagon."},
+{q:"A car's oil warning light most directly signals a problem with:",c:["Ignition timing","Lubrication","Tire pressure","The exhaust system"],a:1,exp:"Low oil pressure means engine parts aren't being lubricated — continuing to drive can destroy the engine quickly."},
+{q:"The catalytic converter's purpose is to:",c:["Increase horsepower","Reduce harmful exhaust emissions","Cool the transmission","Improve fuel mileage"],a:1,exp:"It chemically converts pollutants in exhaust into less harmful gases before they exit the tailpipe."},
+{q:"Which tool measures a shaft's diameter with high precision?",c:["Tape measure","Framing square","Micrometer","Chalk line"],a:2,exp:"Micrometers (and calipers) measure to thousandths of an inch. A tape measure is far too coarse."},
+{q:"Which fastener gives the strongest joint that can still be taken apart?",c:["Nail","Glue","Rivet","Bolt with nut"],a:3,exp:"Bolts and nuts clamp with high strength and unscrew for disassembly. Rivets are strong but permanent; nails are weaker."},
+{q:"Soldering is best described as:",c:["Melting two steel parts together","Joining parts with a low-melting filler metal","Cutting metal with a torch","Gluing metal with epoxy"],a:1,exp:"Solder melts at low temperature and bonds parts (wires, pipe joints) without melting them — unlike welding, which fuses the base metal itself."},
+{q:"The thermostat in a cooling system:",c:["Sparks the fuel mix","Regulates coolant flow based on engine temperature","Pumps fuel to the engine","Controls tire pressure"],a:1,exp:"It stays closed until the engine warms up, then opens to let coolant circulate — stuck closed = overheating."}
+];
+
+QUESTIONS.mc = [
+{q:"A pulley system has 4 rope segments supporting the load. To lift 200 lbs, about how much force is needed (ignoring friction)?",c:["800 lbs","200 lbs","100 lbs","50 lbs"],a:3,exp:"Mechanical advantage = number of supporting ropes = 4, so force = 200 ÷ 4 = 50 lbs. You trade distance: you must pull 4× as much rope."},
+{q:"To lift a heavy rock with a lever more easily, you should:",c:["Move the fulcrum closer to yourself","Make your side of the lever longer","Make your side of the lever shorter","Push closer to the fulcrum"],a:1,exp:"A longer effort arm multiplies your force. Force × distance balances on each side of the fulcrum."},
+{q:"Two gears are meshed together. If one turns clockwise, the other turns:",c:["Clockwise","Counterclockwise","It depends on their size","Not at all"],a:1,exp:"Meshed gears always turn opposite directions. (Gears connected by a belt turn the same direction.)"},
+{q:"A 12-tooth gear drives a 36-tooth gear. The larger gear turns:",c:["3 times faster","At the same speed","3 times slower, with more torque","3 times slower, with less torque"],a:2,exp:"More teeth = slower rotation but multiplied torque. The 36-tooth gear turns once for every 3 turns of the 12-tooth gear."},
+{q:"Making a ramp longer (but keeping the same height) means pushing a load up it requires:",c:["More force","Less force","The same force","More total work"],a:1,exp:"A gentler slope spreads the lift over more distance, cutting the force needed. Total work stays the same."},
+{q:"A sharp knife cuts better than a dull one because the sharp edge:",c:["Weighs less","Concentrates force on a smaller area","Reduces friction to zero","Is always harder steel"],a:1,exp:"Pressure = force ÷ area. The tiny edge area turns modest force into enormous pressure."},
+{q:"In a hydraulic lift, a small force on a small piston can raise a car because:",c:["Fluid pressure is transmitted equally throughout the fluid","Oil is lighter than steel","The large piston moves farther","Air compresses inside the lines"],a:0,exp:"Pascal's principle: pressure applied to a confined fluid is the same everywhere, so the same pressure on a bigger piston area produces a bigger force."},
+{q:"A machine lets you lift a 300-lb load with 60 lbs of effort. Its mechanical advantage is:",c:["3","5","6","240"],a:1,exp:"MA = load ÷ effort = 300 ÷ 60 = 5."},
+{q:"Simple machines like levers and pulleys reduce the ___ needed, but never the total ___.",c:["work … force","force … work","time … force","distance … work"],a:1,exp:"Machines trade force for distance. Work = force × distance stays the same (or slightly more with friction)."},
+{q:"Applying grease between two sliding metal parts will:",c:["Increase friction","Reduce friction","Increase the parts' weight","Stop motion entirely"],a:1,exp:"Lubricants fill in microscopic roughness so surfaces slide with less friction and less wear."},
+{q:"Which object is most stable (hardest to tip over)?",c:["Tall with a narrow base","Short with a wide base","Tall with a wide top","Short with a round bottom"],a:1,exp:"A low center of gravity and wide base mean the object must tip much farther before falling."},
+{q:"Using F = ma, what force accelerates a 10-kg mass at 3 m/s²?",c:["3.3 N","13 N","30 N","90 N"],a:2,exp:"Force = mass × acceleration = 10 × 3 = 30 newtons."},
+{q:"Heat naturally flows:",c:["From cold objects to hot objects","From hot objects to cold objects","Only through metal","Only through liquids"],a:1,exp:"Heat always flows from hotter to colder until temperatures equalize — that's why coffee cools and ice melts."},
+{q:"A steel bridge is built with expansion joints because metal:",c:["Shrinks when heated","Expands when heated","Melts in sunlight","Gets heavier in summer"],a:1,exp:"Metal expands as temperature rises; the gaps give it room so the bridge doesn't buckle."},
+{q:"A screw is really which simple machine in disguise?",c:["A lever","An inclined plane wrapped around a cylinder","A pulley","A wheel and axle"],a:1,exp:"The thread is a long ramp spiraled around a shaft — each turn moves the screw a short distance with multiplied force."},
+{q:"As a submarine dives deeper, the water pressure on its hull:",c:["Decreases","Increases","Stays constant","Drops to zero"],a:1,exp:"Pressure increases with depth because more water is stacked above, pressing down."},
+{q:"A seat belt protects you in a crash primarily because of:",c:["Inertia — your body tends to keep moving forward","Gravity pulling you down","Friction in the engine","Air pressure in the cabin"],a:0,exp:"Newton's first law: when the car stops suddenly, your body keeps moving until a force (the belt) stops it."},
+{q:"Which takes the LEAST force: lifting a 100-lb box straight up 3 feet, or sliding it up a 9-foot ramp to the same height (ignore friction)?",c:["Lifting straight up","The 9-foot ramp","Both take equal force","Cannot be determined"],a:1,exp:"The ramp triples the distance, so it cuts the needed force to roughly one third (about 33 lbs vs 100 lbs). Same work, less force."}
+];
+
+QUESTIONS.ao = [
+{q:"Two identical right triangles are joined along their longest sides (hypotenuses). Which shape can they form?",svg:'<svg class="aoSvg" width="220" height="90" viewBox="0 0 220 90"><polygon points="10,80 90,80 10,10" fill="#c7d7f5" stroke="#0b2a5b" stroke-width="2"/><polygon points="130,10 210,10 210,80" fill="#c7d7f5" stroke="#0b2a5b" stroke-width="2"/></svg>',c:["A circle","A rectangle (or square)","A five-pointed star","A hexagon"],a:1,exp:"Slide the triangles together along the diagonal and they form a rectangle — a square if the legs are equal. Jigsaw strategy: mentally rotate (never flip) pieces to join matching edges."},
+{q:"Two half-circle pieces are placed with their flat edges together. What shape results?",svg:'<svg class="aoSvg" width="220" height="90" viewBox="0 0 220 90"><path d="M 10 50 A 40 40 0 0 1 90 50 Z" fill="#c7d7f5" stroke="#0b2a5b" stroke-width="2"/><path d="M 130 40 A 40 40 0 0 0 210 40 Z" fill="#c7d7f5" stroke="#0b2a5b" stroke-width="2"/></svg>',c:["An oval","A full circle","A crescent","A cylinder"],a:1,exp:"Two semicircles joined at their straight (diameter) edges make a complete circle."},
+{q:"Four identical small squares are fitted together edge-to-edge, two on top of two. What do they form?",svg:'<svg class="aoSvg" width="220" height="90" viewBox="0 0 220 90"><rect x="15" y="15" width="30" height="30" fill="#c7d7f5" stroke="#0b2a5b" stroke-width="2"/><rect x="55" y="15" width="30" height="30" fill="#c7d7f5" stroke="#0b2a5b" stroke-width="2"/><rect x="15" y="52" width="30" height="30" fill="#c7d7f5" stroke="#0b2a5b" stroke-width="2"/><rect x="55" y="52" width="30" height="30" fill="#c7d7f5" stroke="#0b2a5b" stroke-width="2"/><text x="130" y="53" font-size="13" fill="#64748b">→ assembled = ?</text></svg>',c:["A larger square","A triangle","A rectangle twice as wide as tall","An octagon"],a:0,exp:"A 2×2 arrangement of equal squares makes one larger square. Counting pieces and checking proportions kills wrong answers fast."},
+{q:"Two identical trapezoids are joined along their longer parallel sides. What shape can they form?",svg:'<svg class="aoSvg" width="220" height="90" viewBox="0 0 220 90"><polygon points="20,60 100,60 80,20 40,20" fill="#c7d7f5" stroke="#0b2a5b" stroke-width="2"/><polygon points="120,30 200,30 180,70 140,70" fill="#c7d7f5" stroke="#0b2a5b" stroke-width="2"/></svg>',c:["A circle","A hexagon","A triangle","A star"],a:1,exp:"Two congruent trapezoids joined base-to-base form a hexagon (a regular hexagon splits into exactly two such trapezoids)."},
+{q:"On connector-type AO questions, shapes in the correct answer may be ______ compared to the question, but never ______.",c:["flipped … rotated","rotated … mirror-flipped","enlarged … shrunk","recolored … moved"],a:1,exp:"Rotation is allowed; mirror-flipping is not. Any answer choice that requires a mirrored piece is automatically wrong — one of the fastest elimination rules on this subtest."},
+{q:"A jigsaw-type AO question shows 4 puzzle pieces. The correct assembled answer must contain:",c:["At least 3 of the pieces","All 4 pieces, each used exactly once","All 4 pieces, some may repeat","Any pieces of the same total area"],a:1,exp:"Every piece must appear exactly once — no extras, no missing, no duplicates. Count pieces in each answer choice first to eliminate quickly."}
+];
+</script>
+<script>
+/* ---- Wave 2 questions ---- */
+QUESTIONS.ar.push(
+{q:"A printer produces 45 pages per minute. How long does it take to print 630 pages?",c:["12 minutes","14 minutes","15 minutes","16 minutes"],a:1,exp:"630 ÷ 45 = 14 minutes."},
+{q:"Tickets cost $8 for adults and $5 for children. A family of 2 adults and 3 children pays with a $50 bill. What change do they receive?",c:["$16","$19","$21","$31"],a:1,exp:"Cost = 2(8) + 3(5) = 16 + 15 = $31. Change = 50 − 31 = $19."},
+{q:"A car's value drops from $24,000 to $18,000. What is the percent decrease?",c:["20%","25%","30%","33%"],a:1,exp:"Decrease = 6,000. Percent change = 6,000 ÷ 24,000 = 25%. (Always divide by the ORIGINAL value.)"},
+{q:"A crew must lay 2.5 miles of cable. They finish 40% on day one. How many miles remain?",c:["1.0","1.25","1.5","2.1"],a:2,exp:"40% of 2.5 = 1.0 mile done, so 2.5 − 1.0 = 1.5 miles remain."},
+{q:"If 4 pounds of apples cost $7, how much do 10 pounds cost?",c:["$14.00","$16.50","$17.50","$18.00"],a:2,exp:"Price per pound = 7 ÷ 4 = $1.75. Then 10 × 1.75 = $17.50."},
+{q:"A room measures 12 ft by 15 ft. Carpet costs $3 per square foot. What does it cost to carpet the room?",c:["$180","$360","$540","$600"],a:2,exp:"Area = 12 × 15 = 180 sq ft. Cost = 180 × 3 = $540."},
+{q:"Kim drove 2 hours at 60 mph, then 3 hours at 40 mph. What was her average speed for the whole trip?",c:["45 mph","48 mph","50 mph","52 mph"],a:1,exp:"Total distance = 120 + 120 = 240 miles over 5 hours. 240 ÷ 5 = 48 mph. (Not the simple average of 60 and 40!)"},
+{q:"A uniform allowance is $360 per year. What is that per month?",c:["$25","$30","$32","$36"],a:1,exp:"360 ÷ 12 = $30 per month."}
+);
+QUESTIONS.mk.push(
+{q:"What is |−7| + |3|?",c:["−10","−4","4","10"],a:3,exp:"Absolute value is distance from zero: |−7| = 7 and |3| = 3, so 7 + 3 = 10."},
+{q:"Solve for x: x² − 5x + 6 = 0",c:["x = 2 or 3","x = −2 or −3","x = 1 or 6","x = −1 or −6"],a:0,exp:"Factor: (x − 2)(x − 3) = 0, so x = 2 or x = 3. (Two numbers that multiply to 6 and add to −5: −2 and −3.)"},
+{q:"What is 4.2 × 10³?",c:["42","420","4,200","42,000"],a:2,exp:"Multiply by 10³ = move the decimal 3 places right: 4,200."},
+{q:"The ratio of two supplementary angles is 2:1. What is the larger angle?",c:["60°","90°","120°","135°"],a:2,exp:"2x + x = 180 → x = 60, so the larger is 120°."},
+{q:"What is 7/8 as a decimal?",c:["0.78","0.825","0.875","0.885"],a:2,exp:"7 ÷ 8 = 0.875. (Know the eighths: 1/8 = 0.125, so 7 × 0.125 = 0.875.)"},
+{q:"If f(x) = 2x² − 3, what is f(4)?",c:["13","25","29","61"],a:2,exp:"f(4) = 2(16) − 3 = 32 − 3 = 29."},
+{q:"A circle's circumference is about 31.4 inches. What is its radius? (π ≈ 3.14)",c:["5 in","10 in","15.7 in","31.4 in"],a:0,exp:"C = 2πr → 31.4 = 2 × 3.14 × r → r = 31.4 ÷ 6.28 = 5 inches."},
+{q:"What is the greatest common factor of 24 and 36?",c:["6","8","12","18"],a:2,exp:"Factors of both: 12 is the largest number dividing 24 and 36 evenly."}
+);
+QUESTIONS.wk.push(
+{q:"Augment most nearly means:",c:["to argue","to increase","to predict","to divide"],a:1,exp:"To augment is to add to or increase — augment your income with a side job."},
+{q:"Brevity most nearly means:",c:["bravery","shortness","clarity","loudness"],a:1,exp:"Brevity is briefness — 'brevity is the soul of wit.' (Don't confuse with bravery.)"},
+{q:"Chronic most nearly means:",c:["severe","sudden","long-lasting","contagious"],a:2,exp:"Chronic means persisting over a long time (chron = time) — chronic pain. Opposite of acute (sudden)."},
+{q:"Devise most nearly means:",c:["to destroy","to invent or plan","to divide","to advise"],a:1,exp:"To devise is to come up with a plan or invention — devise a strategy."},
+{q:"Erratic most nearly means:",c:["consistent","unpredictable","fast","mistaken"],a:1,exp:"Erratic means irregular and unpredictable — erratic driving."},
+{q:"Fortify most nearly means:",c:["to strengthen","to surrender","to predict","to divide"],a:0,exp:"To fortify is to strengthen — fortify a base, cereal fortified with vitamins (fort = strong)."},
+{q:"Grave (as an adjective) most nearly means:",c:["buried","serious","shallow","angry"],a:1,exp:"Grave means very serious — a grave mistake, a grave expression."},
+{q:"Hazardous most nearly means:",c:["foggy","dangerous","random","difficult"],a:1,exp:"Hazardous means risky or dangerous — hazardous materials."},
+{q:"Intact most nearly means:",c:["undamaged","hidden","tactful","inside"],a:0,exp:"Intact means whole and unharmed — the cargo arrived intact."},
+{q:"Jeopardy most nearly means:",c:["a game","danger","a journey","jealousy"],a:1,exp:"Jeopardy means risk of harm or loss — 'placed the mission in jeopardy.'"},
+{q:"Mandatory most nearly means:",c:["optional","required","manual","important"],a:1,exp:"Mandatory means required by rule — mandatory training. Opposite of optional."},
+{q:"Negligent most nearly means:",c:["careless","refusing","small","forgetful on purpose"],a:0,exp:"Negligent means failing to take proper care — negligent maintenance causes accidents."},
+{q:"Proficient most nearly means:",c:["professional","skilled","profitable","efficient"],a:1,exp:"Proficient means competent and skilled — proficient in Spanish."},
+{q:"Rigorous most nearly means:",c:["strict and demanding","rigid metal","boring","brief"],a:0,exp:"Rigorous means thorough, strict, demanding — rigorous training."},
+{q:"Salvage most nearly means:",c:["to destroy","to rescue or recover","to sell","to clean"],a:1,exp:"To salvage is to save something from loss or wreckage — salvage parts from a wreck."},
+{q:"Terse most nearly means:",c:["polite","brief and blunt","tense","thorough"],a:1,exp:"Terse means using few words, sometimes to the point of rudeness — a terse reply."}
+);
+QUESTIONS.gs.push(
+{q:"What is the chemical symbol for water?",c:["WO","H₂O","HO₂","O₂H"],a:1,exp:"Two hydrogen atoms bonded to one oxygen atom: H₂O."},
+{q:"Which body system carries oxygen and nutrients throughout the body?",c:["Nervous system","Digestive system","Circulatory system","Endocrine system"],a:2,exp:"The circulatory system (heart, blood, vessels) transports oxygen, nutrients, and waste."},
+{q:"Sound cannot travel through:",c:["Water","Steel","Air","A vacuum"],a:3,exp:"Sound needs a medium (matter) to travel through. Space is silent; light needs no medium."},
+{q:"The force that pulls objects toward Earth's center is:",c:["Magnetism","Friction","Gravity","Inertia"],a:2,exp:"Gravity attracts masses toward each other — on Earth, about 9.8 m/s² of acceleration."},
+{q:"Which gas makes up most of Earth's atmosphere?",c:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],a:2,exp:"Nitrogen is about 78%; oxygen about 21%; everything else is traces."},
+{q:"A change from a caterpillar to a butterfly is called:",c:["Mutation","Metamorphosis","Photosynthesis","Adaptation"],a:1,exp:"Metamorphosis is a dramatic body-form change during an animal's life cycle."}
+);
+QUESTIONS.ei.push(
+{q:"What is the total resistance of a 4-ohm and a 6-ohm resistor connected in series?",c:["2.4 ohms","5 ohms","10 ohms","24 ohms"],a:2,exp:"Series resistances add: 4 + 6 = 10 Ω. (In parallel it would be 2.4 Ω.)"},
+{q:"How much power does a device use drawing 5 amps at 120 volts?",c:["24 watts","125 watts","600 watts","1,200 watts"],a:2,exp:"P = V × I = 120 × 5 = 600 watts."},
+{q:"An electromagnet's strength can be increased by:",c:["Using fewer wire coils","Adding more coils or more current","Removing the iron core","Switching to DC-free wire"],a:1,exp:"More turns of wire, more current, or an iron core all strengthen the magnetic field."},
+{q:"Which safety device detects dangerous current leakage near water and shuts off power almost instantly?",c:["A dimmer switch","A GFCI outlet","A transformer","A resistor"],a:1,exp:"Ground-fault circuit interrupters (the outlets with TEST/RESET buttons) cut power in milliseconds — required in bathrooms and kitchens."}
+);
+QUESTIONS.as.push(
+{q:"Tires should be inflated to the pressure listed:",c:["On the tire's sidewall maximum","In the vehicle's door-jamb placard or manual","By the gas station's air pump","At exactly 50 PSI"],a:1,exp:"The vehicle placard gives the recommended operating pressure; the sidewall number is the tire's maximum, not the target."},
+{q:"Which tool is best for cutting a curve in a piece of wood?",c:["Hacksaw","Rip saw","Coping saw","Chisel"],a:2,exp:"A coping saw's thin, narrow blade turns easily to follow curves."},
+{q:"A car that vibrates at highway speed most likely needs:",c:["New spark plugs","Wheel balancing or alignment","A new muffler","Coolant"],a:1,exp:"Unbalanced or misaligned wheels commonly cause speed-related vibration."},
+{q:"What does sandpaper grit number mean?",c:["Higher number = coarser","Higher number = finer","Grit is the sheet size","Grit is the glue strength"],a:1,exp:"Higher grit = smaller particles = finer, smoother sanding. Start coarse (low), finish fine (high)."}
+);
+QUESTIONS.mc.push(
+{q:"Water flows through a pipe that narrows. In the narrow section, the water:",c:["Slows down","Speeds up","Stops","Reverses"],a:1,exp:"The same volume must pass every point per second, so a smaller opening means faster flow — like putting a thumb over a hose."},
+{q:"Which class of lever has the fulcrum between the effort and the load?",c:["First class (like a seesaw)","Second class (like a wheelbarrow)","Third class (like tweezers)","No lever works that way"],a:0,exp:"First-class levers (seesaw, crowbar, scissors) put the pivot in the middle. Wheelbarrow = load in middle; tweezers = effort in middle."},
+{q:"A spinning ice skater pulls her arms in and spins faster. This demonstrates:",c:["Conservation of angular momentum","Friction","Air pressure","Gravity increasing"],a:0,exp:"With less mass extended from the axis, rotation speeds up to conserve angular momentum."},
+{q:"Two people carry a 120-lb beam, one at each end. Each person supports:",c:["30 lbs","60 lbs","120 lbs","240 lbs"],a:1,exp:"With the load centered, the weight splits evenly: 60 lbs each. If the load shifts toward one end, that person carries more."}
+);
+</script>
+<script>
+/* ================= FLASHCARDS ================= */
+const CARDS = [
+// Vocabulary
+{cat:'vocab',f:'abate',b:'to lessen, die down — "the storm abated"'},
+{cat:'vocab',f:'adept',b:'highly skilled — adept at flying'},
+{cat:'vocab',f:'adverse',b:'unfavorable, harmful — adverse weather'},
+{cat:'vocab',f:'ambiguous',b:'unclear; open to more than one meaning'},
+{cat:'vocab',f:'apex',b:'the highest point; peak'},
+{cat:'vocab',f:'arduous',b:'very difficult; requiring hard effort'},
+{cat:'vocab',f:'benevolent',b:'kind, charitable (bene = good)'},
+{cat:'vocab',f:'candid',b:'honest and direct; unposed'},
+{cat:'vocab',f:'coerce',b:'to force someone to do something'},
+{cat:'vocab',f:'concise',b:'brief and to the point'},
+{cat:'vocab',f:'concur',b:'to agree'},
+{cat:'vocab',f:'deter',b:'to discourage or prevent'},
+{cat:'vocab',f:'diligent',b:'hardworking; showing steady effort'},
+{cat:'vocab',f:'dormant',b:'inactive, asleep — a dormant volcano'},
+{cat:'vocab',f:'eminent',b:'famous and respected (≠ imminent!)'},
+{cat:'vocab',f:'feasible',b:'possible; able to be done'},
+{cat:'vocab',f:'frugal',b:'thrifty; careful with money'},
+{cat:'vocab',f:'hostile',b:'unfriendly; antagonistic'},
+{cat:'vocab',f:'imminent',b:'about to happen very soon'},
+{cat:'vocab',f:'impartial',b:'fair; not taking sides'},
+{cat:'vocab',f:'keen',b:'sharp, eager — a keen eye'},
+{cat:'vocab',f:'lucid',b:'clear and easy to understand'},
+{cat:'vocab',f:'meticulous',b:'extremely careful about details'},
+{cat:'vocab',f:'mundane',b:'ordinary, everyday, dull'},
+{cat:'vocab',f:'novice',b:'a beginner (nov = new)'},
+{cat:'vocab',f:'obsolete',b:'outdated; no longer used'},
+{cat:'vocab',f:'ominous',b:'threatening; signaling something bad'},
+{cat:'vocab',f:'pragmatic',b:'practical; focused on what works'},
+{cat:'vocab',f:'prudent',b:'wise and careful; showing good judgment'},
+{cat:'vocab',f:'reluctant',b:'unwilling; hesitant'},
+{cat:'vocab',f:'robust',b:'strong and sturdy'},
+{cat:'vocab',f:'scarce',b:'in short supply; hard to find'},
+{cat:'vocab',f:'scrutinize',b:'to examine very closely'},
+{cat:'vocab',f:'tedious',b:'boring and tiresomely long'},
+{cat:'vocab',f:'tenacious',b:'persistent; refusing to let go'},
+{cat:'vocab',f:'undermine',b:'to weaken, especially secretly'},
+{cat:'vocab',f:'verify',b:'to confirm something is true'},
+{cat:'vocab',f:'vigilant',b:'alert and watchful'},
+{cat:'vocab',f:'vital',b:'absolutely necessary; essential to life'},
+{cat:'vocab',f:'zealous',b:'intensely enthusiastic and devoted'},
+// Math
+{cat:'math',f:'Distance formula',b:'D = Rate × Time (R = D/T, T = D/R)'},
+{cat:'math',f:'Percent of a number',b:'Part = % (as decimal) × Whole. 15% of 80 = 0.15 × 80 = 12'},
+{cat:'math',f:'Percent change',b:'(new − old) ÷ old × 100'},
+{cat:'math',f:'Average',b:'sum ÷ count · and backwards: sum = average × count'},
+{cat:'math',f:'Area of triangle',b:'A = ½ × base × height'},
+{cat:'math',f:'Area & circumference of circle',b:'A = πr² · C = 2πr · π ≈ 3.14'},
+{cat:'math',f:'Rectangle area & perimeter',b:'A = length × width · P = 2(l + w)'},
+{cat:'math',f:'Pythagorean theorem',b:'a² + b² = c² · know 3-4-5 and 5-12-13 triangles'},
+{cat:'math',f:'Triangle angle sum',b:'The three angles always total 180°'},
+{cat:'math',f:'Volume: box & cylinder',b:'Box = l × w × h · Cylinder = πr²h'},
+{cat:'math',f:'Exponent rules',b:'xᵃ·xᵇ = xᵃ⁺ᵇ · xᵃ÷xᵇ = xᵃ⁻ᵇ · (xᵃ)ᵇ = xᵃᵇ · x⁰ = 1'},
+{cat:'math',f:'Dividing fractions',b:'Flip the second fraction and multiply: (2/3) ÷ (4/5) = (2/3)×(5/4) = 5/6'},
+{cat:'math',f:'Order of operations',b:'PEMDAS: Parentheses, Exponents, Multiply/Divide (L→R), Add/Subtract (L→R)'},
+{cat:'math',f:'Slope of a line',b:'slope = rise ÷ run = (y₂ − y₁) ÷ (x₂ − x₁)'},
+{cat:'math',f:'Difference of squares',b:'a² − b² = (a + b)(a − b)'},
+{cat:'math',f:'Inequality flip rule',b:'Multiply or divide by a NEGATIVE → flip the inequality sign'},
+{cat:'math',f:'Supplementary vs complementary',b:'Supplementary angles sum to 180° · complementary sum to 90°'},
+{cat:'math',f:'Mean · median · mode',b:'Mean = average · median = middle of ordered list · mode = most frequent'},
+{cat:'math',f:'Simple interest',b:'I = principal × rate × time'},
+{cat:'math',f:'Work problem (two workers)',b:'Together-time = (A × B) ÷ (A + B), where A and B are solo times'},
+// Science
+{cat:'science',f:'Mitochondria',b:'Powerhouse of the cell — produces ATP (energy)'},
+{cat:'science',f:'Photosynthesis',b:'CO₂ + water + sunlight → glucose + oxygen (in chloroplasts)'},
+{cat:'science',f:'Water freeze / boil',b:'Freezes 32°F (0°C) · boils 212°F (100°C) at sea level'},
+{cat:'science',f:'Blood cells',b:'Red = carry O₂ (hemoglobin) · white = fight infection · platelets = clotting'},
+{cat:'science',f:'Arteries vs veins',b:'Arteries carry blood Away from the heart; veins return it'},
+{cat:'science',f:'Atomic number',b:'= number of protons — defines the element'},
+{cat:'science',f:'pH scale',b:'Below 7 = acid · 7 = neutral · above 7 = base'},
+{cat:'science',f:'Atmosphere layers (ground up)',b:'Troposphere (weather) → stratosphere (ozone) → mesosphere → thermosphere'},
+{cat:'science',f:'Three rock types',b:'Igneous (cooled magma) · sedimentary (layers, fossils) · metamorphic (heat + pressure)'},
+{cat:'science',f:'Why seasons happen',b:"Earth's 23.5° axial tilt — NOT distance from the Sun"},
+{cat:'science',f:'Planet order',b:'Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune'},
+{cat:'science',f:'Light vs sound speed',b:'Light is ~1 million× faster — that is why lightning arrives before thunder'},
+{cat:'science',f:'Density',b:'Density = mass ÷ volume · less dense than water (1 g/cm³) = floats'},
+{cat:'science',f:'State changes',b:'Melt (s→l) · evaporate (l→g) · condense (g→l) · freeze (l→s) · sublimate (s→g)'},
+{cat:'science',f:'Small intestine',b:'Where most nutrients are absorbed (large intestine mostly absorbs water)'},
+{cat:'science',f:'Tides',b:"Caused mainly by the Moon's gravitational pull on the oceans"},
+// Electronics
+{cat:'elec',f:"Ohm's law",b:'V = I × R (voltage = current × resistance) · I = V/R · R = V/I'},
+{cat:'elec',f:'Power formula',b:'P = V × I (watts = volts × amps)'},
+{cat:'elec',f:'Units',b:'Volts = pressure · amps = current · ohms = resistance · watts = power · hertz = frequency'},
+{cat:'elec',f:'Series circuit',b:'One path — same current everywhere; resistances add; one failure kills the whole circuit'},
+{cat:'elec',f:'Parallel circuit',b:'Multiple paths — same voltage per branch; total resistance drops; branches fail independently'},
+{cat:'elec',f:'Diode',b:'One-way valve for current (used to convert AC → DC)'},
+{cat:'elec',f:'Capacitor',b:'Stores electrical charge and releases it quickly (camera flash)'},
+{cat:'elec',f:'Transformer',b:'Steps AC voltage up or down via magnetic induction — AC only'},
+{cat:'elec',f:'Fuse / breaker',b:'Opens the circuit on overload to prevent fire'},
+{cat:'elec',f:'Conductors vs insulators',b:'Conduct: copper, silver, gold, aluminum · insulate: rubber, glass, plastic'},
+{cat:'elec',f:'AC vs DC',b:'AC alternates direction (wall outlets, ~120 V / 60 Hz US) · DC one-way (batteries)'},
+{cat:'elec',f:'US wire colors',b:'Black/red = hot · white = neutral · green/bare = ground'},
+// Mechanical & auto/shop
+{cat:'mech',f:'Four-stroke cycle',b:'Intake → compression → power → exhaust ("suck, squeeze, bang, blow")'},
+{cat:'mech',f:'Alternator',b:'Recharges the battery and powers electronics while the engine runs'},
+{cat:'mech',f:'Cooling system',b:'Radiator + coolant + water pump + thermostat — failure = overheating'},
+{cat:'mech',f:'Mechanical advantage',b:'MA = load ÷ effort · machines trade force for distance, never reduce total work'},
+{cat:'mech',f:'Pulley rule',b:'Force needed = load ÷ number of supporting rope segments'},
+{cat:'mech',f:'Gears',b:'Meshed gears turn opposite ways · more teeth = slower but more torque'},
+{cat:'mech',f:'Pressure',b:'P = force ÷ area — smaller area concentrates force (knives, cleats)'},
+{cat:'mech',f:'Hydraulics (Pascal)',b:'Pressure is equal throughout a confined fluid — small piston force → big piston lift'},
+{cat:'mech',f:"Newton's laws",b:'1: inertia · 2: F = ma · 3: every action has an equal & opposite reaction'},
+{cat:'mech',f:'Tool matchups',b:'Hacksaw = metal · rip saw = with grain · plumb bob = vertical · level = horizontal · micrometer = precision'},
+{cat:'mech',f:'Fasteners',b:'Nails = quick/weak · screws = strong, removable · bolts+nuts = strongest removable · rivets = permanent'},
+{cat:'mech',f:'Welding vs soldering',b:'Welding fuses the base metal itself · soldering joins with low-melt filler (electronics, pipes)'}
+];
+</script>
+<script>
+/* ================= APP LOGIC ================= */
+const $ = id => document.getElementById(id);
+const SUBJECTS = [
+ {id:'ar', name:'Arithmetic Reasoning', star:true, sub:'AFQT · word-problem math'},
+ {id:'mk', name:'Mathematics Knowledge', star:true, sub:'AFQT · algebra & geometry'},
+ {id:'wk', name:'Word Knowledge', star:true, sub:'AFQT · vocabulary'},
+ {id:'pc', name:'Paragraph Comprehension', star:true, sub:'AFQT · reading'},
+ {id:'gs', name:'General Science', star:false, sub:'E composite · life, earth & physical science'},
+ {id:'ei', name:'Electronics Information', star:false, sub:'E composite · circuits & components'},
+ {id:'as', name:'Auto & Shop', star:false, sub:'M composite · engines & tools'},
+ {id:'mc', name:'Mechanical Comprehension', star:false, sub:'M composite · machines & physics'},
+ {id:'ao', name:'Assembling Objects', star:false, sub:'Spatial reasoning'}
+];
+const state = { answered:0, correct:0, best:{} };
+
+function shuffle(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>'); }
+function updateStats(){
+  $('statAnswered').textContent = state.answered;
+  $('statAccuracy').textContent = state.answered ? Math.round(state.correct/state.answered*100)+'%' : '–';
+}
+
+/* ---- Tabs ---- */
+document.querySelectorAll('#nav button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('section.tab').forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    $('tab-'+btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---- Lessons ---- */
+(function(){
+  const wrap = $('lessonList');
+  LESSONS.forEach(L=>{
+    const div = document.createElement('div');
+    div.className='acc';
+    div.innerHTML = '<button>'+L.title+'<span class="chev">▶</span></button><div class="body">'+L.html+'</div>';
+    div.querySelector('button').addEventListener('click',()=>div.classList.toggle('open'));
+    wrap.appendChild(div);
+  });
+})();
+
+/* ---- Flashcards ---- */
+let deck = CARDS.slice(), fcIdx = 0;
+const CATNAMES = {vocab:'Vocabulary', math:'Math', science:'Science', elec:'Electronics', mech:'Mechanical / Auto-Shop'};
+function fcRender(){
+  if(!deck.length){ $('fcFront').textContent='No cards'; $('fcBack').textContent=''; $('fcCount').textContent='0 / 0'; return; }
+  const c = deck[fcIdx];
+  $('flashCard').classList.remove('flipped');
+  setTimeout(()=>{ $('fcFront').textContent = c.f; $('fcBack').textContent = c.b; $('fcCatLabel').textContent = CATNAMES[c.cat]; $('fcCatLabel2').textContent = CATNAMES[c.cat]; },150);
+  $('fcCount').textContent = (fcIdx+1)+' / '+deck.length;
+}
+function fcFilter(){
+  const cat = $('fcCat').value;
+  deck = cat==='all' ? CARDS.slice() : CARDS.filter(c=>c.cat===cat);
+  fcIdx = 0; fcRender();
+}
+$('flashCard').addEventListener('click',()=>$('flashCard').classList.toggle('flipped'));
+$('fcNext').addEventListener('click',()=>{ fcIdx=(fcIdx+1)%deck.length; fcRender(); });
+$('fcPrev').addEventListener('click',()=>{ fcIdx=(fcIdx-1+deck.length)%deck.length; fcRender(); });
+$('fcShuffle').addEventListener('click',()=>{ deck = shuffle(deck); fcIdx=0; fcRender(); });
+$('fcCat').addEventListener('change',fcFilter);
+fcFilter();
+
+/* ---- Practice picker ---- */
+(function(){
+  const grid = $('quizPicker');
+  SUBJECTS.forEach(s=>{
+    const b = document.createElement('button');
+    b.className='pick';
+    b.innerHTML = '<div class="t">'+(s.star?'★ ':'')+s.name+'</div><div class="s">'+s.sub+' · '+QUESTIONS[s.id].length+' questions in bank</div><div class="best" id="best-'+s.id+'"></div>';
+    b.addEventListener('click',()=>startQuiz(s));
+    grid.appendChild(b);
+  });
+})();
+function paintBest(){
+  SUBJECTS.forEach(s=>{
+    const el = $('best-'+s.id); if(!el) return;
+    el.innerHTML = state.best[s.id]!==undefined ? '<span style="color:var(--green)">Best this session: '+state.best[s.id]+'%</span>' : '<span style="color:var(--muted)">Not attempted yet</span>';
+  });
+}
+paintBest();
+
+/* ---- Practice quiz engine ---- */
+let quiz = null;
+function startQuiz(subject){
+  const qs = shuffle(QUESTIONS[subject.id]).slice(0,10);
+  quiz = { subject, qs, idx:0, correct:0 };
+  $('practiceHome').style.display='none';
+  $('quizArea').style.display='block';
+  renderQ();
+}
+function renderQ(){
+  const {subject, qs, idx} = quiz;
+  const q = qs[idx];
+  let html = '<div class="card"><div class="qMeta"><span class="pill">'+(subject.star?'★ ':'')+subject.name+'</span><span class="small">Question '+(idx+1)+' of '+qs.length+'</span></div>';
+  html += '<div class="qBar"><div style="width:'+(idx/qs.length*100)+'%"></div></div>';
+  html += (q.svg||'');
+  html += '<div class="qText">'+esc(q.q)+'</div>';
+  q.c.forEach((c,i)=>{ html += '<button class="choice" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(c)+'</button>'; });
+  html += '<div class="exp" id="qExp"></div>';
+  html += '<div style="display:flex;justify-content:space-between;margin-top:10px"><button class="btn ghost sm" id="qQuit">Exit quiz</button><button class="btn" id="qNext" disabled>'+(idx+1===qs.length?'See results':'Next question →')+'</button></div></div>';
+  $('quizArea').innerHTML = html;
+  document.querySelectorAll('#quizArea .choice').forEach(btn=>{
+    btn.addEventListener('click',()=>answer(parseInt(btn.dataset.i)));
+  });
+  $('qQuit').addEventListener('click',endPractice);
+  $('qNext').addEventListener('click',()=>{ quiz.idx++; quiz.idx < quiz.qs.length ? renderQ() : quizResults(); });
+}
+function answer(i){
+  const q = quiz.qs[quiz.idx];
+  const good = i===q.a;
+  state.answered++; if(good){ state.correct++; quiz.correct++; }
+  updateStats();
+  document.querySelectorAll('#quizArea .choice').forEach((btn,bi)=>{
+    btn.disabled = true;
+    if(bi===q.a) btn.classList.add('correct');
+    else if(bi===i) btn.classList.add('wrong');
+  });
+  const exp = $('qExp');
+  exp.className = 'exp show '+(good?'good':'bad');
+  exp.innerHTML = '<strong>'+(good?'✔ Correct!':'✘ Not quite — the answer is '+String.fromCharCode(65+q.a)+'.')+'</strong> '+esc(q.exp);
+  $('qNext').disabled = false;
+}
+function quizResults(){
+  const pct = Math.round(quiz.correct/quiz.qs.length*100);
+  const s = quiz.subject;
+  if(state.best[s.id]===undefined || pct>state.best[s.id]) state.best[s.id]=pct;
+  let msg;
+  if(pct>=90) msg='Outstanding. This subject is test-ready — maintain it and move to your next weakest area.';
+  else if(pct>=70) msg='Solid. Review the explanations for the ones you missed, then come back tomorrow to confirm.';
+  else if(pct>=50) msg='Getting there. Re-read this subject\'s lesson, then retake — target 70%+ next round.';
+  else msg='This is a priority area. Study the lesson slowly, drill the related flashcards, and retake tomorrow.';
+  $('quizArea').innerHTML = '<div class="card center"><h2>'+(s.star?'★ ':'')+s.name+' — results</h2>'+
+    '<div class="scoreBig">'+quiz.correct+' / '+quiz.qs.length+'</div>'+
+    '<p><span class="badge" style="background:'+(pct>=70?'var(--green-bg);color:var(--green)':pct>=50?'#fef9c3;color:var(--gold-d)':'var(--red-bg);color:var(--red)')+'">'+pct+'%</span></p>'+
+    '<p style="max-width:460px;margin:10px auto">'+msg+'</p>'+
+    '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">'+
+    '<button class="btn" id="qRetry">↻ New round</button>'+
+    '<button class="btn ghost" id="qBack">Choose another subject</button></div></div>';
+  $('qRetry').addEventListener('click',()=>startQuiz(quiz.subject));
+  $('qBack').addEventListener('click',endPractice);
+}
+function endPractice(){
+  $('quizArea').style.display='none'; $('quizArea').innerHTML='';
+  $('practiceHome').style.display='block';
+  paintBest();
+}
+
+/* ---- Timed AFQT test ---- */
+let tq = null, tTimer = null;
+$('startTimed').addEventListener('click',()=>{
+  const qs = shuffle(QUESTIONS.ar).slice(0,6)
+    .concat(shuffle(QUESTIONS.mk).slice(0,6))
+    .concat(shuffle(QUESTIONS.wk).slice(0,5))
+    .concat(shuffle(QUESTIONS.pc).slice(0,3));
+  tq = { qs: shuffle(qs), idx:0, answers:[], secs: 16*60 };
+  $('timedHome').style.display='none';
+  $('timedArea').style.display='block';
+  tTimer = setInterval(()=>{
+    tq.secs--;
+    tick();
+    if(tq.secs<=0) timedResults();
+  },1000);
+  renderTQ();
+});
+function tick(){
+  const el = $('tClock'); if(!el) return;
+  const m = Math.floor(Math.max(tq.secs,0)/60), s = Math.max(tq.secs,0)%60;
+  el.textContent = m+':'+String(s).padStart(2,'0');
+  el.classList.toggle('low', tq.secs<120);
+}
+function renderTQ(){
+  const q = tq.qs[tq.idx];
+  let html = '<div class="card"><div class="qMeta"><span class="pill gold">TIMED — AFQT subjects</span><span class="timer" id="tClock"></span></div>';
+  html += '<div class="qBar"><div style="width:'+(tq.idx/tq.qs.length*100)+'%"></div></div>';
+  html += '<div class="small" style="margin-bottom:6px">Question '+(tq.idx+1)+' of '+tq.qs.length+' · answers are final</div>';
+  html += (q.svg||'');
+  html += '<div class="qText">'+esc(q.q)+'</div>';
+  q.c.forEach((c,i)=>{ html += '<button class="choice" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(c)+'</button>'; });
+  html += '</div>';
+  $('timedArea').innerHTML = html;
+  tick();
+  document.querySelectorAll('#timedArea .choice').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      tq.answers[tq.idx] = parseInt(btn.dataset.i);
+      state.answered++; if(parseInt(btn.dataset.i)===tq.qs[tq.idx].a) state.correct++;
+      updateStats();
+      tq.idx++;
+      tq.idx < tq.qs.length ? renderTQ() : timedResults();
+    });
+  });
+}
+function timedResults(){
+  clearInterval(tTimer);
+  let right = 0;
+  tq.qs.forEach((q,i)=>{ if(tq.answers[i]===q.a) right++; });
+  const pct = Math.round(right/tq.qs.length*100);
+  let html = '<div class="card center"><h2>Timed AFQT Mini-Test — results</h2>'+
+    '<div class="scoreBig">'+right+' / '+tq.qs.length+'</div>'+
+    '<p><span class="badge" style="background:'+(pct>=80?'var(--green-bg);color:var(--green)':pct>=60?'#fef9c3;color:var(--gold-d)':'var(--red-bg);color:var(--red)')+'">'+pct+'%</span></p>'+
+    '<p class="small" style="max-width:480px;margin:8px auto">Rule of thumb: consistent 80%+ here puts you on track for a strong AFQT. Write this score down with today\'s date, review every miss below, then plug your per-subject percentages into the Score Estimator.</p></div>';
+  html += '<div class="card"><h2>Review your answers</h2>';
+  tq.qs.forEach((q,i)=>{
+    const ok = tq.answers[i]===q.a;
+    const picked = tq.answers[i]===undefined ? '<em>no answer (time expired)</em>' : esc(q.c[tq.answers[i]]);
+    html += '<div style="border-bottom:1px solid var(--line);padding:10px 0">'+
+      '<div class="qText" style="font-size:.95rem">'+(ok?'✔':'✘')+' '+esc(q.q)+'</div>'+
+      (ok ? '<div class="small" style="color:var(--green)">Correct: '+esc(q.c[q.a])+'</div>'
+          : '<div class="small" style="color:var(--red)">Your answer: '+picked+'</div><div class="small" style="color:var(--green)">Correct: '+esc(q.c[q.a])+'</div>')+
+      '<div class="small" style="margin-top:3px">'+esc(q.exp)+'</div></div>';
+  });
+  html += '<div class="center" style="margin-top:14px"><button class="btn" id="tAgain">↻ Take another timed test</button></div></div>';
+  $('timedArea').innerHTML = html;
+  $('tAgain').addEventListener('click',()=>{
+    $('timedArea').style.display='none'; $('timedArea').innerHTML='';
+    $('timedHome').style.display='block';
+  });
+}
+
+/* ---- Estimator ---- */
+function pctToPercentile(p){
+  // rough anchor curve: percent-correct -> AFQT percentile
+  const pts = [[0,1],[25,8],[40,20],[50,31],[60,44],[70,57],[80,70],[90,85],[100,99]];
+  for(let i=1;i<pts.length;i++){
+    if(p<=pts[i][0]){
+      const [x0,y0]=pts[i-1],[x1,y1]=pts[i];
+      return Math.round(y0+(p-x0)*(y1-y0)/(x1-x0));
+    }
+  }
+  return 99;
+}
+function estimate(){
+  const wk=+$('estWK').value, pc=+$('estPC').value, ar=+$('estAR').value, mk=+$('estMK').value;
+  $('estWKv').textContent=wk+'%'; $('estPCv').textContent=pc+'%'; $('estARv').textContent=ar+'%'; $('estMKv').textContent=mk+'%';
+  const ve=(wk+pc)/2;
+  const weighted=(2*ve+ar+mk)/4;             // verbal counts double, like the real formula
+  const pct=pctToPercentile(weighted);
+  $('estOut').textContent='~'+pct;
+  let cls,txt,msg;
+  if(pct>=65){cls='var(--green-bg);color:var(--green)';txt='Above average (Cat I–II)';msg='Competitive territory. Lock it in with weekly timed tests and keep MAGE subjects sharp for the job you want.';}
+  else if(pct>=50){cls='var(--green-bg);color:var(--green)';txt='Solid (Cat IIIA) — most doors open';msg='You clear both the diploma (31) and GED (50) thresholds with room to spare. Push toward 65+ for the most selective fields.';}
+  else if(pct>=31){cls='#fef9c3;color:var(--gold-d)';txt='Eligible with diploma (Cat IIIB)';msg='Over the minimum line, but thin. Verbal counts double — vocabulary flashcards are your fastest gains from here.';}
+  else{cls='var(--red-bg);color:var(--red)';txt='Below the 31 minimum — keep building';msg='Not yet, and that\'s fine — that\'s what studying is for. Focus on your single weakest slider first; the curve rises fast with practice.';}
+  $('estBadge').innerHTML='<span class="badge" style="background:'+cls+'">'+txt+'</span>';
+  $('estMsg').textContent=msg;
+}
+['estWK','estPC','estAR','estMK'].forEach(id=>$(id).addEventListener('input',estimate));
+estimate();
+</script>
+</body>
+</html>
